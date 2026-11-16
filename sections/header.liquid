@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
   <noscript>{{ 'component-mega-menu.css' | asset_url | stylesheet_tag }}</noscript>
 {%- endif -%}
+{{ 'header-nav.css' | asset_url | stylesheet_tag }}
 
 {%- if settings.cart_type == "drawer" -%}
   {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
@@ -680,6 +681,56 @@
       "id": "menu_color_scheme",
       "label": "t:sections.header.settings.menu_color_scheme.label",
       "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "Mega menu feature 1",
+      "info": "Shown beside the Shop links"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "promo_1_label",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "id": "promo_1_title",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "promo_1_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Mega menu feature 2",
+      "info": "Shown beside the Shop links"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "promo_2_label",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "id": "promo_2_title",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "promo_2_link",
+      "label": "Link"
     },
     {
       "type": "header",

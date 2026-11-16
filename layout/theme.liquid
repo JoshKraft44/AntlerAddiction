@@ -42,6 +42,11 @@
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
       assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+
+      # weddings and rentals pages, mega menu promos
+      assign event_heading_italic = settings.event_heading_font | font_modify: 'style', 'italic'
+      assign event_body_medium = settings.event_body_font | font_modify: 'weight', '500'
+      assign event_body_semibold = settings.event_body_font | font_modify: 'weight', '600'
     %}
 
     {% style %}
@@ -50,6 +55,11 @@
       {{ body_font_italic | font_face: font_display: 'swap' }}
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
+      {{ settings.event_heading_font | font_face: font_display: 'swap' }}
+      {{ event_heading_italic | font_face: font_display: 'swap' }}
+      {{ settings.event_body_font | font_face: font_display: 'swap' }}
+      {{ event_body_medium | font_face: font_display: 'swap' }}
+      {{ event_body_semibold | font_face: font_display: 'swap' }}
 
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
@@ -87,6 +97,9 @@
         --font-body-style: {{ settings.type_body_font.style }};
         --font-body-weight: {{ settings.type_body_font.weight }};
         --font-body-weight-bold: {{ settings.type_body_font.weight | plus: 300 | at_most: 1000 }};
+
+        --font-event-heading: {{ settings.event_heading_font.family }}, {{ settings.event_heading_font.fallback_families }};
+        --font-event-body: {{ settings.event_body_font.family }}, {{ settings.event_body_font.fallback_families }};
 
         --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
         --font-heading-style: {{ settings.type_header_font.style }};
@@ -351,10 +364,31 @@
       '#shopify-section-header .header__inline-menu details,' +
       'header details'
     );
+    const navMenus = Array.from(menus).filter((m) => m.closest('.header__inline-menu'));
+
     menus.forEach((d) => {
-      let t;
-      d.addEventListener('pointerenter', () => { clearTimeout(t); d.setAttribute('open',''); });
-      d.addEventListener('pointerleave', () => { t = setTimeout(() => d.removeAttribute('open'), 120); });
+      let closeTimer;
+      let openTimer;
+
+      const open = () => {
+        navMenus.forEach((m) => { if (m !== d) m.removeAttribute('open'); });
+        d.setAttribute('open', '');
+      };
+
+      d.addEventListener('pointerenter', () => {
+        clearTimeout(closeTimer);
+        // passing over a neighbour on the way down to an open panel shouldn't swap menus
+        const otherOpen = navMenus.some((m) => m !== d && m.hasAttribute('open'));
+        if (otherOpen) {
+          openTimer = setTimeout(open, 160);
+        } else {
+          open();
+        }
+      });
+      d.addEventListener('pointerleave', () => {
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(() => d.removeAttribute('open'), 200);
+      });
       d.addEventListener('focusin', () => d.setAttribute('open',''));
       d.addEventListener('focusout', (e) => { if (!d.contains(e.relatedTarget)) d.removeAttribute('open'); });
     });

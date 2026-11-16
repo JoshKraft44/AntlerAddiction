@@ -20,17 +20,25 @@
             "text": "Welcome to the Wilderness",
             "link": ""
           }
+        },
+        "announcement-weddings": {
+          "type": "announcement",
+          "settings": {
+            "text": "Planning a wedding? Antlers to buy or rent",
+            "link": "shopify://pages/weddings"
+          }
         }
       },
       "block_order": [
-        "announcement-bar-0"
+        "announcement-bar-0",
+        "announcement-weddings"
       ],
       "settings": {
         "color_scheme": "background-1",
         "show_line_separator": true,
         "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
+        "auto_rotate": true,
+        "change_slides_speed": 6,
         "enable_country_selector": false,
         "enable_language_selector": false
       }
@@ -40,7 +48,7 @@
       "custom_css": [],
       "settings": {
         "logo_position": "middle-center",
-        "menu": "main-menu",
+        "menu": "main-menu-events",
         "menu_type_desktop": "mega",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": true,
@@ -51,7 +59,15 @@
         "mobile_logo_position": "center",
         "margin_bottom": 0,
         "padding_top": 20,
-        "padding_bottom": 20
+        "padding_bottom": 20,
+        "promo_1_image": "shopify://shop_images/event-wed-centerpiece.jpg",
+        "promo_1_label": "Weddings",
+        "promo_1_title": "Wedding décor",
+        "promo_1_link": "shopify://pages/weddings",
+        "promo_2_image": "shopify://shop_images/event-rent-hero.jpg",
+        "promo_2_label": "Events",
+        "promo_2_title": "Antler rentals",
+        "promo_2_link": "shopify://pages/antler-rentals"
       }
     }
   },

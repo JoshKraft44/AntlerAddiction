@@ -1,0 +1,21 @@
+{%- comment -%}
+  Image card inside the Shop mega menu.
+  {% render 'header-menu-promo', image: image, label: 'Weddings', title: 'Wedding décor', link: url %}
+{%- endcomment -%}
+<a class="mega-promo" href="{{ link }}">
+  <span class="mega-promo__media">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 720
+        | image_tag: widths: '360, 540, 720', sizes: '22rem', loading: 'lazy', alt: ''
+      }}
+    {%- endif -%}
+  </span>
+  <span class="mega-promo__body">
+    {%- if label != blank -%}
+      <span class="mega-promo__label">{{ label | escape }}</span>
+    {%- endif -%}
+    <span class="mega-promo__title">{{ title | escape }}</span>
+  </span>
+</a>
