@@ -256,6 +256,43 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "event_tiles": {
+      "type": "event-tiles",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-hero.jpg",
+            "eyebrow": "Weddings",
+            "title": "Wedding décor",
+            "text": "Centrepieces, ceremony pieces and favours, with bulk pricing from three antlers up.",
+            "link_label": "Plan your tables",
+            "link": "shopify://pages/weddings"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-hero.jpg",
+            "eyebrow": "Events",
+            "title": "Antler rentals",
+            "text": "Borrow a collection for a wedding, a dinner or a shoot, moose antlers included.",
+            "link_label": "How rentals work",
+            "link": "shopify://pages/antler-rentals"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2"
+      ],
+      "settings": {
+        "eyebrow": "Weddings & events",
+        "heading": "For the <em>big days</em> too",
+        "text": "",
+        "background": "paper"
+      }
     }
   },
   "order": [
@@ -266,6 +303,7 @@
     "172869336761de081a",
     "1740582047e3458e00",
     "antler_overlay_carousel_YDeBXr",
+    "event_tiles",
     "ducks_conservation_TbV9Me",
     "multicolumn2_TeqxXm"
   ]

@@ -35,6 +35,10 @@
     gap: 40px;
   }
 
+  .custom-footer__grid--events {
+    grid-template-columns: 1.3fr 1fr 1.1fr 1fr 1.4fr;
+  }
+
   /* ---- Column headings ---- */
   .custom-footer__heading {
     font-size: 13px;
@@ -246,6 +250,10 @@
       grid-template-columns: 1fr 1fr;
       gap: 40px 32px;
     }
+
+    .custom-footer__grid--events .custom-footer__col:last-child {
+      grid-column: 1 / -1;
+    }
   }
 
   /* ---- MOBILE (single stack) ---- */
@@ -272,7 +280,7 @@
 
 <footer class="custom-footer" role="contentinfo">
   <div class="custom-footer__inner">
-    <div class="custom-footer__grid">
+    <div class="custom-footer__grid{% if section.settings.events_menu != blank %} custom-footer__grid--events{% endif %}">
 
       {%- comment -%} COLUMN 1 — Brand {%- endcomment -%}
       <div class="custom-footer__col">
@@ -370,6 +378,17 @@
           </ul>
         {%- endif -%}
       </div>
+
+      {%- if section.settings.events_menu != blank -%}
+        <div class="custom-footer__col">
+          <h2 class="custom-footer__heading">{{ section.settings.events_heading }}</h2>
+          <ul class="custom-footer__links">
+            {%- for link in section.settings.events_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
 
       {%- comment -%} COLUMN 3 — Policies {%- endcomment -%}
       <div class="custom-footer__col">
@@ -501,6 +520,22 @@
       "type": "link_list",
       "id": "policies_menu",
       "label": "Policies menu"
+    },
+    {
+      "type": "header",
+      "content": "Weddings & events column"
+    },
+    {
+      "type": "text",
+      "id": "events_heading",
+      "label": "Heading",
+      "default": "WEDDINGS & EVENTS"
+    },
+    {
+      "type": "link_list",
+      "id": "events_menu",
+      "label": "Menu",
+      "info": "Column is hidden when no menu is picked"
     },
     {
       "type": "header",

@@ -24,7 +24,9 @@
         "subscribe_heading": "HEY!",
         "subscribe_text": "Enter your email to stay in the loop on new collections, sales, and more.",
         "payment_enable": true,
-        "margin_top": 0
+        "margin_top": 0,
+        "events_heading": "WEDDINGS & EVENTS",
+        "events_menu": "footer-events"
       }
     },
     "1772470507e1c037e8": {
