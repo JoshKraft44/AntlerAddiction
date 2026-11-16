@@ -1,0 +1,366 @@
+{
+  "sections": {
+    "hero": {
+      "type": "event-hero",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "value": "100%",
+            "label": "Naturally shed. Nothing is harmed to collect them."
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "value": "250+",
+            "label": "Five-star reviews from over a thousand customers"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "value": "Up to 25% off",
+            "label": "Automatic bulk pricing from three antlers up"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/event-wed-hero.jpg",
+        "eyebrow": "Weddings & events",
+        "heading": "Something <em>wild</em> for the table",
+        "text": "Naturally shed antlers for centrepieces, ceremony décor and keepsakes. Each one is found on foot in western Canada, and no two are alike.",
+        "button_label": "Plan your tables",
+        "button_link": "#inquire",
+        "button_label_2": "Shop bulk antlers",
+        "button_link_2": "shopify://pages/shop-by-size-species"
+      }
+    },
+    "statement": {
+      "type": "event-statement",
+      "settings": {
+        "text": "Deer, elk and moose drop their antlers every winter. We walk the hills each spring to find them, so every piece on your tables comes with <em>a story</em>, and nothing was taken to make it.",
+        "note": "Jake & Josh, Antler Addiction",
+        "background": "paper"
+      }
+    },
+    "ideas": {
+      "type": "event-ideas",
+      "blocks": {
+        "idea_1": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-arch.jpg",
+            "title": "The ceremony",
+            "text": "Worked into the florals on an arbour, or a single moose paddle leaning at the end of the aisle."
+          }
+        },
+        "idea_2": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-centerpiece.jpg",
+            "title": "Centrepieces",
+            "text": "One good whitetail or mule deer antler, a low arrangement and a pair of tapers. That's the whole recipe."
+          }
+        },
+        "idea_3": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-placesetting.jpg",
+            "title": "Place settings",
+            "text": "Small antlers on a folded napkin. Guests tend to take them home."
+          }
+        },
+        "idea_4": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-mantel.jpg",
+            "title": "Mantels and head tables",
+            "text": "Set a few into a garland where you want the eye to land: the head table, the bar, the fireplace behind the first dance."
+          }
+        },
+        "idea_5": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-favours.jpg",
+            "title": "Favours and keepsakes",
+            "text": "Antler tips tied with ribbon. Buy them in bulk and they work out well per guest.",
+            "link_label": "Tips and small pieces",
+            "link": "shopify://collections/crafting-supplies-other"
+          }
+        },
+        "idea_6": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-rings.jpg",
+            "title": "The detail shots",
+            "text": "Photographers love a tine for the ring shot. Keep one aside for the flat lay."
+          }
+        }
+      },
+      "block_order": [
+        "idea_1",
+        "idea_2",
+        "idea_3",
+        "idea_4",
+        "idea_5",
+        "idea_6"
+      ],
+      "settings": {
+        "eyebrow": "Ideas",
+        "heading": "Six places antlers <em>earn their spot</em>",
+        "text": "They sit well beside greenery, candles and linen, and they hold up to a full day of being moved around.",
+        "background": "paper"
+      }
+    },
+    "options": {
+      "type": "event-options",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "label": "By the piece",
+            "title": "Choose your own",
+            "text": "Every antler in the shop is listed on its own, with photos and measurements.",
+            "points": "Hundreds of individual antlers to pick from\nGood for statement pieces and gifts\nYours to keep after the day",
+            "link_label": "Browse all antlers",
+            "link": "shopify://collections/all"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "label": "In bulk",
+            "title": "Tell us how many",
+            "text": "Pick a species and a size and we hand-select the lot so they look right together.",
+            "points": "15% off three or more\n20% off five or more\n25% off ten or more",
+            "link_label": "Shop in bulk",
+            "link": "shopify://pages/shop-by-size-species"
+          }
+        },
+        "option_3": {
+          "type": "option",
+          "settings": {
+            "label": "For the day",
+            "title": "Rent a collection",
+            "text": "Borrow what you need for the weekend and send it back afterwards.",
+            "points": "Suits big guest lists and large pieces\nElk and moose antlers available\nQuoted per event",
+            "link_label": "How rentals work",
+            "link": "shopify://pages/antler-rentals"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2",
+        "option_3"
+      ],
+      "settings": {
+        "eyebrow": "Three ways to do it",
+        "heading": "Keep them, or <em>just borrow them</em>",
+        "text": "Most couples buy a few to keep and fill out the room with a bulk order or a rental.",
+        "background": "mat"
+      }
+    },
+    "guide": {
+      "type": "event-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-welcome.jpg",
+            "landscape": false,
+            "eyebrow": "Sizing",
+            "title": "How many, and <em>how big?</em>",
+            "text": "<p>A rough guide we give most couples. Send us your table plan and we'll work out the exact numbers with you.</p>",
+            "points": "Small antlers and tips: place settings, favours, the cake table\nMedium and large deer antlers: one per round table, or one every three to four feet on a long table\nElk and moose antlers: welcome table, head table, ceremony",
+            "link_label": "Ask us about your layout",
+            "link": "#inquire"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-collection.jpg",
+            "landscape": true,
+            "eyebrow": "Custom lots",
+            "title": "Picked to <em>go together</em>",
+            "text": "<p>Antlers range from chalk white to deep chestnut depending on how long they sat in the sun. Tell us your palette and we'll pull a set that suits it.</p>",
+            "points": "Colours chosen to match your flowers and linens\nMatched left and right pairs where we have them\nA mix of shapes so the tables don't look copied",
+            "link_label": "Start a custom order",
+            "link": "#inquire"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "background": "paper"
+      }
+    },
+    "picks": {
+      "type": "event-products",
+      "settings": {
+        "eyebrow": "Shop",
+        "heading": "Where most wedding orders <em>start</em>",
+        "text": "Our pay-by-number listings. Choose a size and a quantity, and the bulk discount comes off at checkout.",
+        "products": [
+          "natural-white-tail-deer-antlers-any-99522",
+          "natural-mule-deer-antlers-fresh-finds-68349",
+          "small-white-tail-and-mule-deer-antlers-63221",
+          "natural-matched-pairs-of-white-tail-deer-12675"
+        ],
+        "link_label": "See all bulk options",
+        "link": "shopify://pages/shop-by-size-species",
+        "background": "paper"
+      }
+    },
+    "band": {
+      "type": "event-band",
+      "settings": {
+        "image": "shopify://shop_images/event-rent-band.jpg",
+        "eyebrow": "Antler rentals",
+        "heading": "Only need them <em>for the day?</em>",
+        "text": "Rent a collection for the weekend, including elk and moose antlers that are hard to justify buying for one night.",
+        "button_label": "See rentals",
+        "button_link": "shopify://pages/antler-rentals"
+      }
+    },
+    "steps": {
+      "type": "event-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us about it",
+            "text": "Date, venue, guest count and the look you're after. Photos of your inspiration help."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "We suggest pieces",
+            "text": "You get options and a quote back, whether that's buying, renting or a mix of both."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "We pick and pack",
+            "text": "Once you're happy we hand-select your antlers, clean them and pack them properly."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "They arrive early",
+            "text": "Orders are sent well ahead of the date so your florist or planner has time to work with them."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "From first message to <em>the big day</em>",
+        "text": "",
+        "background": "mat"
+      }
+    },
+    "faq": {
+      "type": "event-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Are these real antlers?",
+            "answer": "<p>Yes. Every one is a real antler that a wild deer, elk or moose shed on its own, which they do every winter before growing a new set. We don't sell skulls, mounts or anything taken from an animal.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Will they mark linens or smell?",
+            "answer": "<p>No. Antlers are close to odourless, and we gently clean any that come in with dirt on them before they go out. They're dry, hard and safe to sit directly on a tablecloth.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How far ahead should we order?",
+            "answer": "<p>Orders within Canada usually arrive in one to five business days. For anything more than a handful of antlers, a few weeks' notice gives us time to pick a set that matches. If your date is close, send a message anyway and we'll tell you what's possible.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Should we buy or rent?",
+            "answer": "<p>Buying makes sense if you want keepsakes, plan to give them away, or only need a few. Renting suits large guest lists and big statement pieces like moose antlers. Plenty of couples do both.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Can you match a colour or size?",
+            "answer": "<p>Usually, yes. Tell us what you're after in the inquiry form and we'll go through what we have. We can also set aside matched left and right pairs.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship outside Canada?",
+            "answer": "<p>We ship across Canada, and to the United Kingdom and Australia. We can't currently ship to the United States.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Questions couples <em>ask us</em>",
+        "background": "paper"
+      }
+    },
+    "inquiry": {
+      "type": "event-inquiry",
+      "settings": {
+        "eyebrow": "Inquiries",
+        "heading": "Tell us about <em>your day</em>",
+        "text": "A few details are enough to get started. We'll reply with ideas, numbers and a quote.",
+        "subject": "Wedding décor",
+        "default_interest": "Not sure yet"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "statement",
+    "ideas",
+    "options",
+    "guide",
+    "picks",
+    "band",
+    "steps",
+    "faq",
+    "inquiry"
+  ]
+}

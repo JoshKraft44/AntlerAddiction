@@ -1,0 +1,310 @@
+{
+  "sections": {
+    "hero": {
+      "type": "event-hero",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "value": "Deer to moose",
+            "label": "From small whitetail antlers to full moose paddles"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "value": "Per event",
+            "label": "One quote based on the pieces and your dates"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "value": "Alberta",
+            "label": "Local pickup and delivery by arrangement"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/event-rent-hero.jpg",
+        "eyebrow": "Antler rentals",
+        "heading": "The look, <em>on loan</em>",
+        "text": "Rent naturally shed deer, elk and moose antlers for weddings, events, displays and photo shoots. Give us a date and a rough number and we'll put a collection together.",
+        "button_label": "Request a quote",
+        "button_link": "#inquire",
+        "button_label_2": "Prefer to buy?",
+        "button_link_2": "shopify://pages/weddings"
+      }
+    },
+    "ideas": {
+      "type": "event-ideas",
+      "blocks": {
+        "idea_1": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-reception.jpg",
+            "title": "Weddings and receptions",
+            "text": "Centrepieces for every table, plus a few big pieces for the welcome table and the bar.",
+            "link_label": "Wedding décor",
+            "link": "shopify://pages/weddings"
+          }
+        },
+        "idea_2": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-corporate.jpg",
+            "title": "Corporate dinners and galas",
+            "text": "A western look for retreats, award nights and client dinners, without the theme-party feel."
+          }
+        },
+        "idea_3": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-shoot.jpg",
+            "title": "Photo and film",
+            "text": "Props for product shoots, styled sessions and sets. Short hires are fine."
+          }
+        },
+        "idea_4": {
+          "type": "idea",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-window.jpg",
+            "title": "Storefronts and seasonal displays",
+            "text": "Window displays, markets and holiday installs that need to look good for a few weeks."
+          }
+        }
+      },
+      "block_order": [
+        "idea_1",
+        "idea_2",
+        "idea_3",
+        "idea_4"
+      ],
+      "settings": {
+        "eyebrow": "Who rents",
+        "heading": "Made for <em>one good night</em>",
+        "text": "Large antlers are an investment. Renting gets you the room you pictured without owning forty of them afterwards.",
+        "background": "paper"
+      }
+    },
+    "collection": {
+      "type": "event-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-collection.jpg",
+            "landscape": true,
+            "eyebrow": "The collection",
+            "title": "Built around <em>your numbers</em>",
+            "text": "<p>There's no fixed package. Tell us how many tables or surfaces you're dressing and we'll pull pieces that sit well together.</p>",
+            "points": "Small deer antlers for place settings and shelves\nMedium and large whitetail and mule deer for centrepieces\nElk antlers and moose paddles for statement pieces"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-crate.jpg",
+            "landscape": false,
+            "eyebrow": "Handling",
+            "title": "Packed so set-up <em>is easy</em>",
+            "text": "<p>Rentals go out cleaned and packed in crates. Unpack, style, and put them back the same way when you're done.</p>",
+            "points": "Cleaned and checked before every rental\nWire, ribbon and florals are fine to use\nNo paint, glue, drilling or cutting, please"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "background": "mat"
+      }
+    },
+    "steps": {
+      "type": "event-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Send your date",
+            "text": "Tell us when, where and roughly how many pieces. A photo of the look you want helps."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Get a quote",
+            "text": "We confirm what's available for your dates and send a price for the lot."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Pickup or delivery",
+            "text": "Collect your crates or have them delivered ahead of the event, whichever we've arranged."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Pack and return",
+            "text": "Everything goes back in the crates after the event and comes home to us."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Four steps, <em>start to finish</em>",
+        "text": "",
+        "background": "ink"
+      }
+    },
+    "options": {
+      "type": "event-options",
+      "blocks": {
+        "option_1": {
+          "type": "option",
+          "settings": {
+            "label": "Rent",
+            "title": "Rent when",
+            "text": "You need a lot of antlers, or large ones, for a short time.",
+            "points": "Big guest lists and long tables\nElk and moose statement pieces\nShoots, sets and seasonal displays",
+            "link_label": "Request a quote",
+            "link": "#inquire"
+          }
+        },
+        "option_2": {
+          "type": "option",
+          "settings": {
+            "label": "Buy",
+            "title": "Buy when",
+            "text": "You want to keep them, give them away, or only need a few.",
+            "points": "Keepsakes and guest favours\nBulk pricing from three antlers up\nShips across Canada",
+            "link_label": "Wedding décor",
+            "link": "shopify://pages/weddings"
+          }
+        }
+      },
+      "block_order": [
+        "option_1",
+        "option_2"
+      ],
+      "settings": {
+        "eyebrow": "Rent or buy",
+        "heading": "Not sure which <em>makes sense?</em>",
+        "text": "",
+        "background": "paper"
+      }
+    },
+    "band": {
+      "type": "event-band",
+      "settings": {
+        "image": "shopify://shop_images/event-wed-mantel.jpg",
+        "eyebrow": "Weddings",
+        "heading": "Planning <em>a wedding?</em>",
+        "text": "Ideas for centrepieces, ceremony décor and favours, and a guide to how many antlers you'll need.",
+        "button_label": "Wedding décor",
+        "button_link": "shopify://pages/weddings"
+      }
+    },
+    "faq": {
+      "type": "event-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How is a rental priced?",
+            "answer": "<p>Each rental is quoted on its own. The price depends on how many pieces you need, how large they are, how long you need them, and whether we're delivering. Send an inquiry and we'll come back with a number.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How long can we keep them?",
+            "answer": "<p>Most event rentals cover the weekend. Displays and shoots often run longer. Tell us your dates and we'll quote for the time you need.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Where are you, and do you deliver?",
+            "answer": "<p>We're based in Alberta. Local pickup and delivery are arranged with each rental. If you're further away, ask anyway. Depending on the order, buying in bulk can work out better than shipping a rental both ways.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "What if something gets damaged?",
+            "answer": "<p>Antlers are tough and normal handling won't hurt them. If a piece is lost or broken we charge for its replacement. The details are set out in your quote.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Is there a deposit?",
+            "answer": "<p>Payment and any deposit are confirmed in your quote before anything is booked.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can we keep a piece we like?",
+            "answer": "<p>Yes. If you fall for one, let us know and we'll give you a price to buy it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Rental <em>questions</em>",
+        "background": "paper"
+      }
+    },
+    "inquiry": {
+      "type": "event-inquiry",
+      "settings": {
+        "eyebrow": "Rental inquiries",
+        "heading": "Request <em>a quote</em>",
+        "text": "Send your date and a rough idea of what you need. We'll check availability and reply with a price.",
+        "subject": "Antler rental",
+        "default_interest": "Rent antlers",
+        "count_label": "Pieces or tables needed",
+        "placeholder": "How long you need them, sizes, the look you're going for, pickup or delivery.",
+        "button_label": "Request quote",
+        "note": "No commitment. Nothing is booked until you confirm the quote.",
+        "success": "Thanks, your rental inquiry is in. We'll be in touch within 48 hours."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ideas",
+    "collection",
+    "steps",
+    "options",
+    "band",
+    "faq",
+    "inquiry"
+  ]
+}
