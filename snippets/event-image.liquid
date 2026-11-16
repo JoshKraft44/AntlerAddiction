@@ -1,0 +1,13 @@
+{%- comment -%}
+  Cover image for the event sections, falls back to a placeholder.
+  {% render 'event-image', image: block.settings.image, sizes: '50vw', loading: 'lazy' %}
+{%- endcomment -%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: 2400
+    | image_tag: widths: '480, 750, 1100, 1500, 2000, 2400', sizes: sizes, loading: loading, alt: image.alt
+  }}
+{%- else -%}
+  {{ 'image' | placeholder_svg_tag }}
+{%- endif -%}

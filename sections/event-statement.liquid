@@ -1,0 +1,38 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+<div class="evp{% if section.settings.background == 'mat' %} evp--mat{% endif %}">
+  <div class="evp-wrap evp-wrap--narrow evp-pad evp-statement{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <p class="evp-statement__text">{{ section.settings.text }}</p>
+    {%- if section.settings.note != blank -%}
+      <p class="evp-statement__note">{{ section.settings.note | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Event statement",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Every antler is found on foot, shed naturally and left exactly as the animal dropped it."
+    },
+    { "type": "text", "id": "note", "label": "Note" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "mat", "label": "Warm" }
+      ],
+      "default": "paper"
+    }
+  ],
+  "presets": [{ "name": "Event statement" }]
+}
+{% endschema %}

@@ -145,6 +145,22 @@
         "unit": "%",
         "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Weddings & rentals pages"
+      },
+      {
+        "type": "font_picker",
+        "id": "event_heading_font",
+        "default": "cormorant_n5",
+        "label": "Heading font"
+      },
+      {
+        "type": "font_picker",
+        "id": "event_body_font",
+        "default": "instrument_sans_n4",
+        "label": "Body font"
       }
     ]
   },

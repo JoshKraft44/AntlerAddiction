@@ -1,0 +1,74 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign reveal = ''
+  if settings.animations_reveal_on_scroll
+    assign reveal = ' scroll-trigger animate--slide-in'
+  endif
+
+  assign tone = ''
+  if section.settings.background == 'mat'
+    assign tone = ' evp--mat'
+  elsif section.settings.background == 'ink'
+    assign tone = ' evp--ink'
+  endif
+-%}
+
+<div class="evp{{ tone }}">
+  <div class="evp-wrap evp-pad">
+    <div class="evp-head{{ reveal }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <ol class="evp-steps" style="--evp-cols: {{ section.blocks.size | at_most: 4 }};">
+      {%- for block in section.blocks -%}
+        <li class="evp-step{{ reveal }}" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Event steps",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "From first message to the big day" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "mat", "label": "Warm" },
+        { "value": "ink", "label": "Dark" }
+      ],
+      "default": "mat"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+        { "type": "inline_richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Event steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

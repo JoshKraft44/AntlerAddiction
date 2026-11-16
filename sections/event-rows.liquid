@@ -1,0 +1,92 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign reveal = ''
+  if settings.animations_reveal_on_scroll
+    assign reveal = ' scroll-trigger animate--slide-in'
+  endif
+-%}
+
+<div class="evp{% if section.settings.background == 'mat' %} evp--mat{% endif %}">
+  <div class="evp-wrap evp-pad">
+    {%- if section.settings.heading != blank -%}
+      <div class="evp-head{{ reveal }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="evp-rows">
+      {%- for block in section.blocks -%}
+        {%- assign flip = forloop.index0 | modulo: 2 -%}
+        <div class="evp-row{% if flip == 1 %} evp-row--flip{% endif %}{{ reveal }}" {{ block.shopify_attributes }}>
+          <div class="evp-media evp-row__media{% if block.settings.landscape %} evp-row__media--landscape{% endif %}">
+            {%- render 'event-image', image: block.settings.image, sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy' -%}
+          </div>
+          <div>
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="evp-eyebrow">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            <h3>{{ block.settings.title }}</h3>
+            <div class="evp-rte">{{ block.settings.text }}</div>
+            {%- if block.settings.points != blank -%}
+              {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
+              <ul class="evp-checks" role="list">
+                {%- for point in points -%}
+                  {%- assign line = point | strip -%}
+                  {%- if line != blank -%}
+                    <li>{{ line | escape }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a class="evp-link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Event image rows",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "mat", "label": "Warm" }
+      ],
+      "default": "paper"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "checkbox", "id": "landscape", "label": "Landscape image", "default": false },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "inline_richtext", "id": "title", "label": "Title", "default": "Row title" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "points", "label": "Points", "info": "One per line" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Event image rows", "blocks": [{ "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

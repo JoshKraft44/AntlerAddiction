@@ -1,0 +1,208 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign form_id = 'EventInquiry-' | append: section.id
+  assign event_types = section.settings.event_types | newline_to_br | split: '<br />'
+  assign interests = section.settings.interests | newline_to_br | split: '<br />'
+-%}
+
+<div class="evp evp--mat" id="inquire">
+  <div class="evp-wrap evp-pad">
+    <div class="evp-inquiry">
+      <div class="evp-inquiry__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p>{{ section.settings.text }}</p>
+        {%- endif -%}
+
+        <ul class="evp-contact" role="list">
+          {%- if section.settings.reply_time != blank -%}
+            <li><span>Reply time</span>{{ section.settings.reply_time | escape }}</li>
+          {%- endif -%}
+          {%- if section.settings.email != blank -%}
+            <li>
+              <span>Email</span>
+              <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.area != blank -%}
+            <li><span>Based in</span>{{ section.settings.area | escape }}</li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div class="evp-form">
+        {%- form 'contact', id: form_id -%}
+          {%- if form.posted_successfully? -%}
+            <div class="evp-form__status evp-form__status--ok" role="status" tabindex="-1" data-form-status>
+              {{ section.settings.success | escape }}
+            </div>
+          {%- elsif form.errors -%}
+            <div class="evp-form__status evp-form__status--error" role="alert" tabindex="-1" data-form-status>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[Inquiry]" value="{{ section.settings.subject | escape }}">
+
+          <div class="evp-form__grid">
+            <div class="evp-field">
+              <label for="{{ form_id }}-name">Name</label>
+              <input id="{{ form_id }}-name" type="text" name="contact[Name]" autocomplete="name" required value="{{ form.name }}">
+            </div>
+            <div class="evp-field">
+              <label for="{{ form_id }}-email">Email</label>
+              <input
+                id="{{ form_id }}-email"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+                value="{{ form.email }}"
+              >
+            </div>
+            <div class="evp-field">
+              <label for="{{ form_id }}-phone">Phone <small>(optional)</small></label>
+              <input id="{{ form_id }}-phone" type="tel" name="contact[Phone]" autocomplete="tel">
+            </div>
+            <div class="evp-field">
+              <label for="{{ form_id }}-date">Event date</label>
+              <input id="{{ form_id }}-date" type="date" name="contact[Event date]">
+            </div>
+            {%- if event_types.size > 1 -%}
+              <div class="evp-field">
+                <label for="{{ form_id }}-type">Type of event</label>
+                <select id="{{ form_id }}-type" name="contact[Event type]">
+                  {%- for type in event_types -%}
+                    {%- assign label = type | strip -%}
+                    {%- if label != blank -%}
+                      <option>{{ label | escape }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+            <div class="evp-field">
+              <label for="{{ form_id }}-location">Venue or city</label>
+              <input id="{{ form_id }}-location" type="text" name="contact[Location]">
+            </div>
+            {%- if interests.size > 1 -%}
+              <div class="evp-field evp-field--full">
+                <fieldset>
+                  <legend>I'd like to</legend>
+                  <div class="evp-choices">
+                    {%- for interest in interests -%}
+                      {%- assign label = interest | strip -%}
+                      {%- if label != blank -%}
+                        <label>
+                          <input
+                            type="radio"
+                            name="contact[Interested in]"
+                            value="{{ label | escape }}"
+                            {% if label == section.settings.default_interest %}
+                              checked
+                            {% endif %}
+                          >
+                          <span>{{ label | escape }}</span>
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              </div>
+            {%- endif -%}
+            <div class="evp-field evp-field--full">
+              <label for="{{ form_id }}-count">{{ section.settings.count_label | escape }} <small>(a rough number is fine)</small></label>
+              <input id="{{ form_id }}-count" type="text" name="contact[{{ section.settings.count_label | escape }}]">
+            </div>
+            <div class="evp-field evp-field--full">
+              <label for="{{ form_id }}-body">Tell us what you have in mind</label>
+              <textarea
+                id="{{ form_id }}-body"
+                name="contact[body]"
+                placeholder="{{ section.settings.placeholder | escape }}"
+                required
+              >{{ form.body }}</textarea>
+            </div>
+          </div>
+
+          <div class="evp-form__foot">
+            <button type="submit" class="evp-btn">{{ section.settings.button_label | escape }}</button>
+            {%- if section.settings.note != blank -%}
+              <p>{{ section.settings.note | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var status = document.querySelector('#{{ form_id }} [data-form-status]');
+    if (!status) return;
+    status.scrollIntoView({ block: 'center' });
+    status.focus({ preventScroll: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Event inquiry form",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Inquiries" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Tell us about your day" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "reply_time", "label": "Reply time", "default": "Within 48 hours" },
+    { "type": "text", "id": "email", "label": "Email", "default": "support@antleraddiction.ca" },
+    { "type": "text", "id": "area", "label": "Based in", "default": "Alberta, Canada" },
+    { "type": "header", "content": "Form" },
+    {
+      "type": "text",
+      "id": "subject",
+      "label": "Inquiry label",
+      "info": "Sent with the message so it's clear which page it came from",
+      "default": "Wedding décor"
+    },
+    {
+      "type": "textarea",
+      "id": "event_types",
+      "label": "Event types",
+      "info": "One per line",
+      "default": "Wedding\nEngagement or shower\nCorporate event\nPhoto shoot\nSomething else"
+    },
+    {
+      "type": "textarea",
+      "id": "interests",
+      "label": "Interest choices",
+      "info": "One per line",
+      "default": "Buy antlers\nRent antlers\nNot sure yet"
+    },
+    { "type": "text", "id": "default_interest", "label": "Preselected choice", "default": "Not sure yet" },
+    { "type": "text", "id": "count_label", "label": "Quantity field label", "default": "Tables or antlers needed" },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Message placeholder",
+      "default": "Colours, the look you're going for, sizes, anything you've seen and liked."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send inquiry" },
+    { "type": "text", "id": "note", "label": "Note beside button", "default": "No commitment. You'll get a quote and a few options back." },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Success message",
+      "default": "Thanks, your inquiry is in. We'll be in touch within 48 hours."
+    }
+  ],
+  "presets": [{ "name": "Event inquiry form" }]
+}
+{% endschema %}

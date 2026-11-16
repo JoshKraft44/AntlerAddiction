@@ -1,0 +1,89 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign reveal = ''
+  if settings.animations_reveal_on_scroll
+    assign reveal = ' scroll-trigger animate--slide-in'
+  endif
+-%}
+
+<div class="evp{% if section.settings.background == 'mat' %} evp--mat{% endif %}">
+  <div class="evp-wrap evp-pad">
+    <div class="evp-head{{ reveal }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="evp-options{{ reveal }}" style="--evp-cols: {{ section.blocks.size | at_most: 4 }};">
+      {%- for block in section.blocks -%}
+        <div class="evp-option" {{ block.shopify_attributes }}>
+          {%- if block.settings.label != blank -%}
+            <p class="evp-option__label">{{ block.settings.label | escape }}</p>
+          {%- endif -%}
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text }}</p>
+          {%- if block.settings.points != blank -%}
+            {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
+            <ul role="list">
+              {%- for point in points -%}
+                {%- assign line = point | strip -%}
+                {%- if line != blank -%}
+                  <li>{{ line | escape }}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if block.settings.link_label != blank -%}
+            <div class="evp-option__foot">
+              <a class="evp-link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Event options",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Pick what suits the day" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "mat", "label": "Warm" }
+      ],
+      "default": "paper"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Option",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Option" },
+        { "type": "inline_richtext", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "points", "label": "Points", "info": "One per line" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Event options", "blocks": [{ "type": "option" }, { "type": "option" }, { "type": "option" }] }]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign reveal = ''
+  if settings.animations_reveal_on_scroll
+    assign reveal = ' scroll-trigger animate--slide-in'
+  endif
+-%}
+
+<div class="evp{% if section.settings.background == 'mat' %} evp--mat{% endif %}">
+  <div class="evp-wrap evp-pad">
+    <div class="evp-head{{ reveal }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="evp-ideas">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign position = forloop.index0 | modulo: 4
+          assign wide = false
+          if position == 0 or position == 3
+            assign wide = true
+          endif
+        -%}
+        <article class="evp-idea{% if wide %} evp-idea--wide{% endif %}{{ reveal }}" {{ block.shopify_attributes }}>
+          <div class="evp-media evp-idea__media">
+            {%- if wide -%}
+              {%- render 'event-image', image: block.settings.image, sizes: '(min-width: 990px) 62vw, (min-width: 550px) 50vw, 100vw', loading: 'lazy' -%}
+            {%- else -%}
+              {%- render 'event-image', image: block.settings.image, sizes: '(min-width: 990px) 32vw, (min-width: 550px) 50vw, 100vw', loading: 'lazy' -%}
+            {%- endif -%}
+          </div>
+          <h3>
+            <span class="evp-idea__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {{ block.settings.title | escape }}
+          </h3>
+          {%- if block.settings.text != blank -%}
+            <p>{{ block.settings.text }}</p>
+          {%- endif -%}
+          {%- if block.settings.link_label != blank -%}
+            <a class="evp-link evp-idea__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Event ideas",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Ideas" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Ways to use them" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "mat", "label": "Warm" }
+      ],
+      "default": "paper"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "idea",
+      "name": "Idea",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Centrepieces" },
+        { "type": "inline_richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Event ideas", "blocks": [{ "type": "idea" }, { "type": "idea" }, { "type": "idea" }] }]
+}
+{% endschema %}

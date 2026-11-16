@@ -1,0 +1,77 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign reveal = ''
+  if settings.animations_reveal_on_scroll
+    assign reveal = ' scroll-trigger animate--slide-in'
+  endif
+-%}
+
+<div class="evp{% if section.settings.background == 'mat' %} evp--mat{% endif %}">
+  <div class="evp-wrap evp-pad">
+    <div class="evp-head{{ reveal }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <ul class="evp-products" role="list">
+      {%- for product in section.settings.products -%}
+        <li class="evp-product{{ reveal }}">
+          <a href="{{ product.url }}">
+            <div class="evp-media evp-product__media">
+              {%- render 'event-image',
+                image: product.featured_image,
+                sizes: '(min-width: 990px) 25vw, 50vw',
+                loading: 'lazy'
+              -%}
+            </div>
+            {%- comment -%} listing titles are long Etsy-style strings, the first sentence is the readable part {%- endcomment -%}
+            <p class="evp-product__title">{{ product.title | split: '.' | first | split: '!' | first | escape }}</p>
+            <p class="evp-product__price">
+              {%- if product.price_varies -%}From {% endif -%}
+              {{ product.price_min | money }}
+            </p>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.link_label != blank -%}
+      <div class="evp-products__foot">
+        <a class="evp-btn evp-btn--ghost" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Event product picks",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Good places to start" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 8 },
+    { "type": "text", "id": "link_label", "label": "Button label" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "mat", "label": "Warm" }
+      ],
+      "default": "paper"
+    }
+  ],
+  "presets": [{ "name": "Event product picks" }]
+}
+{% endschema %}

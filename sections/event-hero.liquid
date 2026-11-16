@@ -1,0 +1,75 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
+<div class="evp evp--mat">
+  <div class="evp-hero">
+    <div class="evp-hero__body">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1>{{ section.settings.heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="evp-hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+
+      <div class="evp-actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="evp-btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a class="evp-btn evp-btn--ghost" href="{{ section.settings.button_link_2 }}">
+            {{- section.settings.button_label_2 | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="evp-facts" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.value | escape }}</strong>
+              {{ block.settings.label | escape }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="evp-media evp-hero__media">
+      {%- render 'event-image',
+        image: section.settings.image,
+        sizes: '(min-width: 990px) 52vw, 100vw',
+        loading: 'eager'
+      -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Event hero",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Weddings & events" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Something wild for the table" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Start an inquiry" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_label_2", "label": "Second button label" },
+    { "type": "url", "id": "button_link_2", "label": "Second button link" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "100%" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Naturally shed" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Event hero" }]
+}
+{% endschema %}
