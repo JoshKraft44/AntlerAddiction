@@ -1,0 +1,120 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+{{ 'reviews.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign stats = shop.metafields.meridian.review_stats.value
+  assign reviews = shop.metafields.meridian.review_highlights.value
+  assign heading = section.settings.heading
+  assign show_product = true
+
+  if section.settings.use_product and product != blank
+    assign product_reviews = product.metafields.meridian.reviews.value
+    if product_reviews.size > 0
+      assign reviews = product_reviews
+      assign show_product = false
+      if section.settings.product_heading != blank
+        assign heading = section.settings.product_heading
+      endif
+    endif
+  endif
+-%}
+
+{%- if reviews.size > 0 -%}
+  <div class="evp{% if section.settings.background == 'mat' %} evp--mat{% endif %} rv">
+    <div class="evp-wrap rv-hl" data-rv-carousel>
+      <div class="rv-hl__head">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2>{{ heading }}</h2>
+        </div>
+
+        {%- if stats -%}
+          <div class="rv-hl__summary">
+            {%- render 'review-stars', rating: stats.average -%}
+            <p>
+              <strong>{{ stats.average }} out of 5</strong>
+              across {{ stats.count }} reviews
+            </p>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <ul class="rv-hl__track" role="list" tabindex="0" aria-label="Customer reviews">
+        {%- for review in reviews limit: 24 -%}
+          <li class="rv-hl__item">
+            {%- render 'review-card', review: review, compact: true, show_product: show_product -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="rv-hl__foot">
+        <div class="rv-hl__nav">
+          <button type="button" class="rv-hl__arrow" data-rv-prev aria-label="Previous reviews">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+          <button type="button" class="rv-hl__arrow" data-rv-next aria-label="Next reviews">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+        </div>
+        {%- if section.settings.link_label != blank -%}
+          <a class="evp-link" href="{{ section.settings.link | default: '/pages/reviews' }}">{{ section.settings.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.querySelector('#shopify-section-{{ section.id }} [data-rv-carousel]');
+      if (!root) return;
+      var track = root.querySelector('.rv-hl__track');
+      var prev = root.querySelector('[data-rv-prev]');
+      var next = root.querySelector('[data-rv-next]');
+
+      function step() {
+        var item = track.querySelector('.rv-hl__item');
+        return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 300;
+      }
+      function update() {
+        prev.disabled = track.scrollLeft < 8;
+        next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+      }
+
+      prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Review highlights",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Reviews from Etsy and the site, synced by Meridian every 6 hours." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "From the people <em>who bought them</em>" },
+    { "type": "checkbox", "id": "use_product", "label": "On product pages, show that product's reviews first", "default": true },
+    { "type": "inline_richtext", "id": "product_heading", "label": "Heading when showing product reviews", "default": "What people said <em>about these</em>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read all reviews" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "mat", "label": "Warm" }
+      ],
+      "default": "mat"
+    }
+  ],
+  "presets": [{ "name": "Review highlights" }]
+}
+{% endschema %}

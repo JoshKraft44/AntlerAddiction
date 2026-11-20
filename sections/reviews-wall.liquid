@@ -1,0 +1,81 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+{{ 'reviews.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign stats = shop.metafields.meridian.review_stats.value
+  assign reviews = shop.metafields.meridian.reviews.value
+-%}
+
+<div class="evp rv">
+  <div class="evp-wrap rv-wall">
+    <header class="rv-wall__head">
+      <div class="rv-wall__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1>{{ section.settings.heading }}</h1>
+        {%- if section.settings.text != blank -%}
+          <p>{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if stats -%}
+        <div class="rv-wall__score">
+          <p class="rv-wall__average">{{ stats.average }}</p>
+          {%- render 'review-stars', rating: stats.average, size: 'large' -%}
+          <p class="rv-wall__count">{{ stats.count }} reviews</p>
+
+          {%- if stats.breakdown -%}
+            <ul class="rv-bars" role="list">
+              {%- for n in stats.breakdown -%}
+                {%- assign stars = 6 | minus: forloop.index -%}
+                {%- assign pct = n | times: 100.0 | divided_by: stats.count | round: 1 -%}
+                <li>
+                  <span>{{ stars }} star</span>
+                  <span class="rv-bars__bar"><span style="width: {{ pct }}%"></span></span>
+                  <span>{{ n }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </header>
+
+    {%- if reviews.size > 0 -%}
+      {%- paginate reviews by 24 -%}
+        <ul class="rv-wall__grid" role="list">
+          {%- for review in reviews -%}
+            <li>{%- render 'review-card', review: review, show_product: true -%}</li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="rv-pages" aria-label="Review pages">
+            {%- if paginate.previous -%}
+              <a class="rv-pages__step" href="{{ paginate.previous.url }}">Newer</a>
+            {%- endif -%}
+            <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a class="rv-pages__step" href="{{ paginate.next.url }}">Older</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Reviews page",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Every review with text, from Etsy and the site, newest first. Synced by Meridian every 6 hours." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Kind words, <em>from real orders</em>" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" }
+  ]
+}
+{% endschema %}

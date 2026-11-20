@@ -1,0 +1,20 @@
+{%- comment -%}
+  Five stars, filled to a rating out of 5 (decimals allowed).
+  {% render 'review-stars', rating: 4.8, size: 'large' %}
+{%- endcomment -%}
+{%- liquid
+  assign pct = rating | times: 20 | at_most: 100 | at_least: 0
+  assign label = rating | round: 1
+-%}
+<span class="rv-stars{% if size == 'large' %} rv-stars--large{% endif %}" role="img" aria-label="Rated {{ label }} out of 5">
+  <span class="rv-stars__row" aria-hidden="true">
+    {%- for i in (1..5) -%}
+      <svg viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>
+    {%- endfor -%}
+  </span>
+  <span class="rv-stars__row rv-stars__row--fill" style="width: {{ pct }}%" aria-hidden="true">
+    {%- for i in (1..5) -%}
+      <svg viewBox="0 0 20 20" focusable="false"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>
+    {%- endfor -%}
+  </span>
+</span>

@@ -1,0 +1,60 @@
+{%- comment -%}
+  One review from the meridian_review metaobjects (synced from Etsy and Judge.me by Meridian).
+  {% render 'review-card', review: review, compact: true, show_product: true %}
+  compact: shorter text and the photo as a thumbnail, for carousels
+{%- endcomment -%}
+{%- liquid
+  assign rating = review.rating.value | default: 5
+  assign author = review.author.value | strip
+  assign product = review.product.value
+  if author == blank
+    assign author = 'Verified buyer'
+  else
+    assign parts = author | split: ' '
+    if parts.size > 1
+      assign last_initial = parts.last | slice: 0
+      assign author = parts.first | append: ' ' | append: last_initial | append: '.'
+    endif
+  endif
+-%}
+<article class="rv-card{% if compact %} rv-card--compact{% endif %}">
+  {%- if review.image.value != blank and compact != true -%}
+    <div class="rv-card__photo">
+      <img src="{{ review.image.value }}" alt="Photo from {{ author | escape }}" loading="lazy" width="600" height="600">
+    </div>
+  {%- endif -%}
+
+  <div class="rv-card__inner">
+    <div class="rv-card__top">
+      {%- render 'review-stars', rating: rating -%}
+      {%- if review.date.value != blank -%}
+        <time datetime="{{ review.date.value }}">{{ review.date.value | date: '%b %Y' }}</time>
+      {%- endif -%}
+    </div>
+
+    {%- if review.title.value != blank and compact != true -%}
+      <h3 class="rv-card__title">{{ review.title.value | escape }}</h3>
+    {%- endif -%}
+
+    {%- if compact -%}
+      <p class="rv-card__body">{{ review.body.value | escape | strip_newlines }}</p>
+    {%- else -%}
+      <p class="rv-card__body">{{ review.body.value | escape | newline_to_br }}</p>
+    {%- endif -%}
+
+    <footer class="rv-card__foot">
+      <div class="rv-card__who">
+        <span class="rv-card__author">{{ author | escape }}</span>
+        <span class="rv-card__meta">
+          {%- if review.source.value == 'etsy' -%}Ordered through our Etsy shop{%- else -%}Ordered on our website{%- endif -%}
+        </span>
+        {%- if show_product and product != blank and product.url != blank -%}
+          <a class="rv-card__product" href="{{ product.url }}">{{ product.title | split: '.' | first | split: '!' | first | truncate: 48 | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- if review.image.value != blank and compact -%}
+        <img class="rv-card__thumb" src="{{ review.image.value }}" alt="Photo from {{ author | escape }}" loading="lazy" width="120" height="120">
+      {%- endif -%}
+    </footer>
+  </div>
+</article>
