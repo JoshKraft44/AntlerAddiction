@@ -50,11 +50,11 @@
 
           <div class="evp-form__grid">
             <div class="evp-field">
-              <label for="{{ form_id }}-name">Name</label>
+              <label for="{{ form_id }}-name">Name <span class="evp-req" aria-hidden="true">*</span></label>
               <input id="{{ form_id }}-name" type="text" name="contact[Name]" autocomplete="name" required value="{{ form.name }}">
             </div>
             <div class="evp-field">
-              <label for="{{ form_id }}-email">Email</label>
+              <label for="{{ form_id }}-email">Email <span class="evp-req" aria-hidden="true">*</span></label>
               <input
                 id="{{ form_id }}-email"
                 type="email"
@@ -67,8 +67,8 @@
               >
             </div>
             <div class="evp-field">
-              <label for="{{ form_id }}-phone">Phone <small>(optional)</small></label>
-              <input id="{{ form_id }}-phone" type="tel" name="contact[Phone]" autocomplete="tel">
+              <label for="{{ form_id }}-phone">Phone <span class="evp-req" aria-hidden="true">*</span></label>
+              <input id="{{ form_id }}-phone" type="tel" name="contact[Phone]" autocomplete="tel" required>
             </div>
             <div class="evp-field">
               <label for="{{ form_id }}-date">Event date</label>
@@ -121,7 +121,7 @@
               <input id="{{ form_id }}-count" type="text" name="contact[{{ section.settings.count_label | escape }}]">
             </div>
             <div class="evp-field evp-field--full">
-              <label for="{{ form_id }}-body">Tell us what you have in mind</label>
+              <label for="{{ form_id }}-body">Tell us what you have in mind <span class="evp-req" aria-hidden="true">*</span></label>
               <textarea
                 id="{{ form_id }}-body"
                 name="contact[body]"
@@ -195,7 +195,7 @@
       "default": "Colours, the look you're going for, sizes, anything you've seen and liked."
     },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Send inquiry" },
-    { "type": "text", "id": "note", "label": "Note beside button", "default": "No commitment. You'll get a quote and a few options back." },
+    { "type": "text", "id": "note", "label": "Note beside button", "default": "No commitment. We'll start the conversation and give our thoughts shortly." },
     {
       "type": "text",
       "id": "success",
