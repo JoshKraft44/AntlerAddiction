@@ -1,5 +1,12 @@
 /* Weddings and rentals pages. Everything is scoped to .evp so the stock sections keep their look. */
 
+/* glide to #inquire instead of jumping */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#inquire) {
+    scroll-behavior: smooth;
+  }
+}
+
 .evp {
   --evp-ink: #1c1a17;
   --evp-mat: #f4f0eb;

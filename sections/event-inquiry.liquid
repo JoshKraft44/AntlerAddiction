@@ -147,7 +147,7 @@
   (function () {
     var status = document.querySelector('#{{ form_id }} [data-form-status]');
     if (!status) return;
-    status.scrollIntoView({ block: 'center' });
+    status.scrollIntoView({ block: 'center', behavior: 'instant' });
     status.focus({ preventScroll: true });
   })();
 </script>
