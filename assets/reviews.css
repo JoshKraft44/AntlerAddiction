@@ -98,6 +98,40 @@
   overflow: hidden;
 }
 
+.rv-card--compact.is-open .rv-card__body {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.rv-card--compact .rv-card__body:has(+ .rv-card__more:not([hidden])) {
+  margin-bottom: 0.8rem;
+}
+
+.rv-card__more {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  color: var(--evp-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-bottom: 2rem;
+  padding: 0 0 0.2rem;
+  text-transform: uppercase;
+  transition: color 0.2s var(--evp-ease);
+}
+
+.rv-card__more:hover {
+  color: var(--evp-brass);
+}
+
+.rv-card__more[hidden] {
+  display: none;
+}
+
 .rv-card__foot {
   align-items: center;
   border-top: 1px solid var(--evp-line);
@@ -143,9 +177,9 @@
   color: var(--evp-brass);
 }
 
-/* highlights carousel */
+/* highlights carousel. Doubled up with .evp-wrap so a later copy of event-pages.css can't zero the padding */
 
-.rv-hl {
+.evp-wrap.rv-hl {
   padding-bottom: 6.4rem;
   padding-top: 6.4rem;
 }
@@ -250,7 +284,7 @@
 }
 
 @media screen and (min-width: 750px) {
-  .rv-hl {
+  .evp-wrap.rv-hl {
     padding-bottom: 9.6rem;
     padding-top: 9.6rem;
   }
@@ -272,7 +306,7 @@
 
 /* reviews page */
 
-.rv-wall {
+.evp-wrap.rv-wall {
   padding-bottom: 6.4rem;
   padding-top: 4.8rem;
 }
@@ -388,7 +422,7 @@
 }
 
 @media screen and (min-width: 750px) {
-  .rv-wall {
+  .evp-wrap.rv-wall {
     padding-bottom: 9.6rem;
     padding-top: 6.4rem;
   }

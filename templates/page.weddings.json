@@ -351,18 +351,6 @@
         "default_interest": "Not sure yet",
         "note": "No commitment. We'll start the conversation and give our thoughts shortly."
       }
-    },
-    "reviews": {
-      "type": "reviews-highlights",
-      "settings": {
-        "eyebrow": "Reviews",
-        "heading": "Kind words <em>from customers</em>",
-        "use_product": true,
-        "product_heading": "What people said <em>about these</em>",
-        "link_label": "Read all reviews",
-        "link": "shopify://pages/reviews",
-        "background": "mat"
-      }
     }
   },
   "order": [
@@ -372,7 +360,6 @@
     "options",
     "guide",
     "picks",
-    "reviews",
     "band",
     "steps",
     "faq",
