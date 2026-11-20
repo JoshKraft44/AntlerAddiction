@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "wall": {
+      "type": "reviews-wall",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Kind words, <em>from real orders</em>",
+        "text": "Every review left for us, on Etsy and here, newest first."
+      }
+    }
+  },
+  "order": [
+    "wall"
+  ]
+}

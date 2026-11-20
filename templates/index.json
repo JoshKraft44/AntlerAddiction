@@ -165,30 +165,6 @@
       ],
       "settings": {}
     },
-    "172869336761de081a": {
-      "type": "apps",
-      "blocks": {
-        "reputon_etsy_reviews_carousel_widget_block_c4QAcr": {
-          "type": "shopify://apps/reputon-etsy-reviews/blocks/carousel-widget-block/8df530b9-db50-44f9-a43b-c93c6bac56a9",
-          "settings": {
-            "themeId": "light",
-            "font": "default",
-            "autoscroll": true,
-            "showRating": true,
-            "showProductPicture": true,
-            "showDate": true,
-            "showAvatar": false,
-            "fixedReviewsHeight": false
-          }
-        }
-      },
-      "block_order": [
-        "reputon_etsy_reviews_carousel_widget_block_c4QAcr"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
     "1740582047e3458e00": {
       "type": "apps",
       "settings": {
@@ -293,6 +269,18 @@
         "text": "",
         "background": "paper"
       }
+    },
+    "reviews": {
+      "type": "reviews-highlights",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "From the people <em>who bought them</em>",
+        "use_product": true,
+        "product_heading": "What people said <em>about these</em>",
+        "link_label": "Read all reviews",
+        "link": "shopify://pages/reviews",
+        "background": "paper"
+      }
     }
   },
   "order": [
@@ -300,7 +288,7 @@
     "image_banner_PAwymw",
     "featured_collection",
     "elk_section_ETkyK7",
-    "172869336761de081a",
+    "reviews",
     "1740582047e3458e00",
     "antler_overlay_carousel_YDeBXr",
     "event_tiles",
