@@ -5,32 +5,30 @@
   if settings.animations_reveal_on_scroll
     assign reveal = ' scroll-trigger animate--slide-in'
   endif
-  assign open = false
 -%}
 
 <div class="evp{% if section.settings.background == 'mat' %} evp--mat{% endif %}">
-  <div class="evp-wrap evp-pad bulk">
-    {%- for block in section.blocks -%}
-      {%- if block.type == 'group' -%}
-        {%- if open -%}
-              </ul>
-            </div>
-          </div>
-        {%- endif -%}
-        <div class="bulk-group" id="{{ block.settings.anchor | default: block.settings.title | handleize }}" {{ block.shopify_attributes }}>
-          <div class="bulk-group__head{{ reveal }}">
-            {%- if block.settings.eyebrow != blank -%}
-              <p class="evp-eyebrow">{{ block.settings.eyebrow | escape }}</p>
-            {%- endif -%}
-            <h2>{{ block.settings.title }}</h2>
-            {%- if block.settings.text != blank -%}
-              <p>{{ block.settings.text }}</p>
-            {%- endif -%}
-          </div>
-          <div class="bulk-group__body">
-            <ul class="bulk-grid" role="list">
-        {%- assign open = true -%}
-      {%- else -%}
+  <div class="evp-wrap bulk">
+    <div class="evp-head evp-head--center bulk__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="evp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1>{{ section.settings.heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.settings.tiers != blank -%}
+        {%- assign tiers = section.settings.tiers | split: ',' -%}
+        <ul class="bulk__tiers" role="list">
+          {%- for tier in tiers -%}
+            <li>{{ tier | strip | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <ul class="bulk-grid" role="list">
+      {%- for block in section.blocks -%}
         {%- liquid
           assign product = block.settings.product
           if product == blank
@@ -45,9 +43,9 @@
         <li class="bulk-card{{ reveal }}" {{ block.shopify_attributes }}>
           <a href="{{ product.url }}">
             <div class="evp-media bulk-card__media{% if block.settings.hover_image != blank %} bulk-card__media--swap{% endif %}">
-              {%- render 'event-image', image: image, sizes: '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 100vw', loading: 'lazy' -%}
+              {%- render 'event-image', image: image, sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy' -%}
               {%- if block.settings.hover_image != blank -%}
-                {%- render 'event-image', image: block.settings.hover_image, sizes: '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 100vw', loading: 'lazy' -%}
+                {%- render 'event-image', image: block.settings.hover_image, sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy' -%}
               {%- endif -%}
               {%- if product.available == false -%}
                 <span class="bulk-card__badge bulk-card__badge--out">Sold out</span>
@@ -60,28 +58,22 @@
                 <p class="bulk-card__kicker">{{ block.settings.kicker | escape }}</p>
               {%- endif -%}
               <h3>{{ title | escape }}</h3>
-              {%- if block.settings.text != blank -%}
-                <p class="bulk-card__text">{{ block.settings.text }}</p>
-              {%- endif -%}
-              <div class="bulk-card__foot">
-                <p class="bulk-card__price">
-                  {%- if product.price_varies -%}<span>From</span> {% endif -%}
-                  {{ product.price_min | money }}
-                  {%- if block.settings.unit != blank %} <span>/ {{ block.settings.unit | escape }}</span>{% endif -%}
-                </p>
-                {%- if block.settings.bulk -%}
-                  <p class="bulk-card__tag">Bulk pricing</p>
-                {%- endif -%}
-              </div>
+              <p class="bulk-card__price">
+                {%- if product.price_varies -%}<span>From</span> {% endif -%}
+                {{ product.price_min | money }}
+                {%- if block.settings.unit != blank %} <span>/ {{ block.settings.unit | escape }}</span>{% endif -%}
+              </p>
             </div>
           </a>
         </li>
-      {%- endif -%}
-    {%- endfor -%}
-    {%- if open -%}
-          </ul>
-        </div>
-      </div>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.foot_label != blank -%}
+      <p class="bulk__foot">
+        {{ section.settings.foot_text | escape }}
+        <a class="evp-link" href="{{ section.settings.foot_link }}">{{ section.settings.foot_label | escape }}</a>
+      </p>
     {%- endif -%}
   </div>
 </div>
@@ -92,6 +84,18 @@
   "tag": "section",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop by size & species" },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    {
+      "type": "text",
+      "id": "tiers",
+      "label": "Discount tiers",
+      "info": "Comma separated. Keep in line with the automatic discounts."
+    },
+    { "type": "text", "id": "foot_text", "label": "Footer text" },
+    { "type": "text", "id": "foot_label", "label": "Footer link label" },
+    { "type": "url", "id": "foot_link", "label": "Footer link" },
     {
       "type": "select",
       "id": "background",
@@ -105,16 +109,6 @@
   ],
   "blocks": [
     {
-      "type": "group",
-      "name": "Group heading",
-      "settings": [
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
-        { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Whitetail & mule deer" },
-        { "type": "inline_richtext", "id": "text", "label": "Text" },
-        { "type": "text", "id": "anchor", "label": "Link anchor", "info": "Lets other links jump here, e.g. #premium" }
-      ]
-    },
-    {
       "type": "listing",
       "name": "Listing",
       "settings": [
@@ -123,13 +117,11 @@
         { "type": "image_picker", "id": "hover_image", "label": "Image on hover" },
         { "type": "text", "id": "kicker", "label": "Small label" },
         { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the first sentence of the product title" },
-        { "type": "inline_richtext", "id": "text", "label": "Text" },
         { "type": "text", "id": "unit", "label": "Price unit", "default": "antler" },
-        { "type": "text", "id": "badge", "label": "Badge" },
-        { "type": "checkbox", "id": "bulk", "label": "Bulk discounts apply", "default": true }
+        { "type": "text", "id": "badge", "label": "Badge" }
       ]
     }
   ],
-  "presets": [{ "name": "Bulk listings", "blocks": [{ "type": "group" }, { "type": "listing" }, { "type": "listing" }] }]
+  "presets": [{ "name": "Bulk listings", "blocks": [{ "type": "listing" }, { "type": "listing" }] }]
 }
 {% endschema %}

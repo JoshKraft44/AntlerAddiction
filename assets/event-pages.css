@@ -2,8 +2,7 @@
 
 /* glide to #inquire instead of jumping */
 @media (prefers-reduced-motion: no-preference) {
-  html:has(#inquire),
-  html:has(.bulk-group) {
+  html:has(#inquire) {
     scroll-behavior: smooth;
   }
 }
@@ -714,36 +713,38 @@
   }
 }
 
-/* bulk listings: group intro on the left, cards on the right */
+/* bulk listings */
 
-.bulk-group {
-  scroll-margin-top: 12rem;
+.bulk {
+  padding-bottom: 6.4rem;
+  padding-top: 4.8rem;
 }
 
-.bulk-group + .bulk-group {
-  border-top: 1px solid var(--evp-line);
-  margin-top: 6.4rem;
-  padding-top: 6.4rem;
+.bulk__head h1 {
+  font-size: clamp(3.6rem, 2.4vw + 2.4rem, 5.6rem);
 }
 
-.bulk-group__head {
-  margin-bottom: 3.2rem;
-  max-width: 52rem;
+.bulk__tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  list-style: none;
+  margin: 2.4rem 0 0;
+  padding: 0;
 }
 
-.bulk-group__head h2 {
-  font-size: clamp(3.2rem, 1.6vw + 2.4rem, 4.4rem);
-}
-
-.bulk-group__head > p:last-child:not(.evp-eyebrow) {
-  color: var(--evp-muted);
-  font-size: 1.6rem;
-  margin-top: 1.6rem;
+.bulk__tiers li {
+  border: 1px solid var(--evp-line);
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 0.6rem 1.4rem;
 }
 
 .bulk-grid {
   display: grid;
-  gap: 4rem 2.4rem;
+  gap: 3.2rem 1.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -751,14 +752,12 @@
 
 .bulk-card a {
   color: inherit;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: block;
   text-decoration: none;
 }
 
 .bulk-card__media {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
 }
 
 .bulk-card__media img {
@@ -782,14 +781,14 @@
 .bulk-card__badge {
   background: var(--evp-paper);
   color: var(--evp-ink);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
-  left: 1.6rem;
+  left: 1.2rem;
   letter-spacing: 0.14em;
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 0.9rem;
   position: absolute;
   text-transform: uppercase;
-  top: 1.6rem;
+  top: 1.2rem;
 }
 
 .bulk-card__badge--out {
@@ -798,23 +797,21 @@
 }
 
 .bulk-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding-top: 2rem;
+  padding-top: 1.4rem;
 }
 
 .evp .bulk-card__kicker {
   color: var(--evp-brass);
-  font-size: 1.1rem;
+  display: none;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  margin-bottom: 0.8rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.4rem;
   text-transform: uppercase;
 }
 
 .bulk-card h3 {
-  font-size: 2.8rem;
+  font-size: 1.9rem;
   transition: color 0.2s var(--evp-ease);
 }
 
@@ -822,27 +819,10 @@
   color: var(--evp-brass);
 }
 
-.evp .bulk-card__text {
-  color: var(--evp-muted);
-  font-size: 1.5rem;
-  margin-top: 0.8rem;
-  padding-bottom: 2rem;
-}
-
-.bulk-card__foot {
-  align-items: baseline;
-  border-top: 1px solid var(--evp-line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem 1.6rem;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 1.4rem;
-}
-
 .evp .bulk-card__price {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 500;
+  margin-top: 0.4rem;
 }
 
 .bulk-card__price span {
@@ -850,37 +830,41 @@
   font-weight: 400;
 }
 
-.evp .bulk-card__tag {
+.evp .bulk__foot {
+  align-items: center;
+  border-top: 1px solid var(--evp-line);
   color: var(--evp-muted);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  justify-content: center;
+  margin-top: 5.6rem;
+  padding-top: 3.2rem;
+}
+
+.bulk__foot .evp-link {
+  color: var(--evp-ink);
 }
 
 @media screen and (min-width: 750px) {
-  .bulk-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .evp .bulk-card__kicker {
+    display: block;
   }
 
-  .bulk-group + .bulk-group {
-    margin-top: 8rem;
-    padding-top: 8rem;
+  .bulk-card h3 {
+    font-size: 2.2rem;
   }
 }
 
 @media screen and (min-width: 990px) {
-  .bulk-group {
-    display: grid;
-    gap: 6.4rem;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  .bulk {
+    padding-bottom: 8rem;
+    padding-top: 6.4rem;
   }
 
-  .bulk-group__head {
-    align-self: start;
-    margin-bottom: 0;
-    position: sticky;
-    top: 12rem;
+  .bulk-grid {
+    gap: 4.8rem 2.4rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
