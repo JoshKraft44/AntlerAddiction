@@ -13,15 +13,15 @@
         "fact_2": {
           "type": "fact",
           "settings": {
-            "value": "250+",
-            "label": "Five-star reviews from over a thousand customers"
+            "value": "5 Stars",
+            "label": "Across 250+ reviews"
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "value": "Up to 25% off",
-            "label": "Automatic bulk pricing from three antlers up"
+            "value": "Affordable",
+            "label": "Large discounts for large orders"
           }
         }
       },
@@ -32,6 +32,7 @@
       ],
       "settings": {
         "image": "shopify://shop_images/event-wed-hero.jpg",
+        "hover_image": "shopify://shop_images/event-wed-rings.jpg",
         "eyebrow": "Weddings & events",
         "heading": "Something <em>wild</em> for the table",
         "text": "Naturally shed antlers for centrepieces, ceremony décor and keepsakes. Each one is found on foot in western Canada, and no two are alike.",
@@ -138,9 +139,9 @@
             "label": "In bulk",
             "title": "Tell us how many",
             "text": "Pick a species and a size and we hand-select the lot so they look right together.",
-            "points": "15% off three or more\n20% off five or more\n25% off ten or more",
-            "link_label": "Shop in bulk",
-            "link": "shopify://pages/shop-by-size-species"
+            "points": "10%+ off three or more\n15%+ off five or more\n20%+ off ten or more",
+            "link_label": "Contact us",
+            "link": "#inquire"
           }
         },
         "option_3": {
@@ -149,7 +150,7 @@
             "label": "For the day",
             "title": "Rent a collection",
             "text": "Borrow what you need for the weekend and send it back afterwards.",
-            "points": "Suits big guest lists and large pieces\nElk and moose antlers available\nQuoted per event",
+            "points": "Suits big guest lists and large pieces\nBest for large and expensive sheds\nQuoted per event",
             "link_label": "How rentals work",
             "link": "shopify://pages/antler-rentals"
           }
@@ -178,7 +179,7 @@
             "eyebrow": "Sizing",
             "title": "How many, and <em>how big?</em>",
             "text": "<p>A rough guide we give most couples. Send us your table plan and we'll work out the exact numbers with you.</p>",
-            "points": "Small antlers and tips: place settings, favours, the cake table\nMedium and large deer antlers: one per round table, or one every three to four feet on a long table\nElk and moose antlers: welcome table, head table, ceremony",
+            "points": "Small antlers and tips: place settings, favours, the cake table\nMedium and large deer antlers: great individually for round tables, or as an assortment woven along the centre of a longer one\nElk and moose antlers: welcome table, head table, ceremony",
             "link_label": "Ask us about your layout",
             "link": "#inquire"
           }
@@ -211,7 +212,7 @@
       "type": "event-products",
       "settings": {
         "eyebrow": "Shop",
-        "heading": "Where most wedding orders <em>start</em>",
+        "heading": "Where the planning <em>starts</em>",
         "text": "Our pay-by-number listings. Choose a size and a quantity, and the bulk discount comes off at checkout.",
         "products": [
           "natural-white-tail-deer-antlers-any-99522",
@@ -230,7 +231,7 @@
         "image": "shopify://shop_images/event-rent-band.jpg",
         "eyebrow": "Antler rentals",
         "heading": "Only need them <em>for the day?</em>",
-        "text": "Rent a collection for the weekend, including elk and moose antlers that are hard to justify buying for one night.",
+        "text": "Rent a collection, including elk and moose antlers that are hard to justify buying for just one night.",
         "button_label": "See rentals",
         "button_link": "shopify://pages/antler-rentals"
       }
@@ -287,7 +288,7 @@
           "type": "question",
           "settings": {
             "question": "Are these real antlers?",
-            "answer": "<p>Yes. Every one is a real antler that a wild deer, elk or moose shed on its own, which they do every winter before growing a new set. We don't sell skulls, mounts or anything taken from an animal.</p>"
+            "answer": "<p>Yes. Every one is a real antler that a wild deer, elk or moose shed on its own, which they do every winter before growing a new set. We don't sell skulls, mounts or anything not naturally shed.</p>"
           }
         },
         "question_2": {
@@ -301,7 +302,7 @@
           "type": "question",
           "settings": {
             "question": "How far ahead should we order?",
-            "answer": "<p>Orders within Canada usually arrive in one to five business days. For anything more than a handful of antlers, a few weeks' notice gives us time to pick a set that matches. If your date is close, send a message anyway and we'll tell you what's possible.</p>"
+            "answer": "<p>Orders within Canada should arrive in one to five business days. For anything more than a handful of antlers, more than a week's notice gives us time to pick a set that matches. If your date is close, send a message anyway and we'll tell you what's possible.</p>"
           }
         },
         "question_4": {
@@ -347,7 +348,8 @@
         "heading": "Tell us about <em>your day</em>",
         "text": "A few details are enough to get started. We'll reply with ideas, numbers and a quote.",
         "subject": "Wedding décor",
-        "default_interest": "Not sure yet"
+        "default_interest": "Not sure yet",
+        "note": "No commitment. We'll start the conversation and give our thoughts shortly."
       }
     }
   },
