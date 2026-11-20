@@ -37,7 +37,8 @@
     {%- endif -%}
 
     {%- if compact -%}
-      <p class="rv-card__body">{{ review.body.value | escape | strip_newlines }}</p>
+      <p class="rv-card__body">{{ review.body.value | escape | newline_to_br }}</p>
+      <button type="button" class="rv-card__more" aria-expanded="false" hidden>Read more</button>
     {%- else -%}
       <p class="rv-card__body">{{ review.body.value | escape | newline_to_br }}</p>
     {%- endif -%}

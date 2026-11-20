@@ -82,6 +82,24 @@
         next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
       }
 
+      // only cards whose text is actually cut off get a toggle
+      function markLong() {
+        root.querySelectorAll('.rv-card--compact').forEach(function (card) {
+          if (card.classList.contains('is-open')) return;
+          var body = card.querySelector('.rv-card__body');
+          card.querySelector('.rv-card__more').hidden = body.scrollHeight <= body.clientHeight + 2;
+        });
+      }
+      root.addEventListener('click', function (e) {
+        var btn = e.target.closest('.rv-card__more');
+        if (!btn) return;
+        var open = btn.closest('.rv-card').classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open);
+        btn.textContent = open ? 'Show less' : 'Read more';
+      });
+      markLong();
+      window.addEventListener('resize', markLong);
+
       prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
       next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
       track.addEventListener('scroll', update, { passive: true });
