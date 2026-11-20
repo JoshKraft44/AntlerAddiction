@@ -40,6 +40,15 @@
         sizes: '(min-width: 990px) 52vw, 100vw',
         loading: 'eager'
       -%}
+      {%- if section.settings.hover_image != blank -%}
+        <div class="evp-hero__hover">
+          {%- render 'event-image',
+            image: section.settings.hover_image,
+            sizes: '(min-width: 990px) 52vw, 100vw',
+            loading: 'lazy'
+          -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -51,6 +60,7 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "hover_image", "label": "Image on hover", "info": "Desktop only" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Weddings & events" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Something wild for the table" },
     { "type": "inline_richtext", "id": "text", "label": "Text" },
