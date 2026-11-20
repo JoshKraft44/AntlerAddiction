@@ -9,128 +9,293 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {
-        "padding_top": 28,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_JjMxGz": {
-      "type": "multicolumn",
+    "hero": {
+      "type": "event-hero",
       "blocks": {
-        "column_K3KDtC": {
-          "type": "column",
+        "tier_1": {
+          "type": "fact",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2025-09-05_at_12.43.18_PM.png",
-            "title": "White-Tailed Deer Antlers",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/natural-white-tail-deer-antlers-any-99522"
+            "value": "15% off",
+            "label": "3 or more antlers"
           }
         },
-        "column_YNdYJL": {
-          "type": "column",
+        "tier_2": {
+          "type": "fact",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2025-09-05_at_12.43.45_PM.png",
-            "title": "Mule Deer Antlers",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/natural-mule-deer-antlers-fresh-finds-68349"
+            "value": "20% off",
+            "label": "5 or more antlers"
           }
         },
-        "premium_xl_whitetail": {
-          "type": "column",
+        "tier_3": {
+          "type": "fact",
           "settings": {
-            "image": "shopify://shop_images/il_fullxfull.6505645223_81dj.jpg",
-            "title": "Premium X-Large White-Tailed Deer Antlers",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/premium-x-large-white-tail-deer-antlers-34504"
-          }
-        },
-        "premium_xl_mule": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/il_fullxfull.6761740172_emzo_51d90914-f976-476a-9d97-4db04f797f16.jpg",
-            "title": "Premium X-Large Mule Deer Antlers",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/premium-large-mule-deer-antlers-highest-72484"
-          }
-        },
-        "small_deer": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/il_fullxfull.6483717941_qpcc_2b1dd139-dc1f-4d89-a992-4f70677a7cc1.jpg",
-            "title": "Small White-Tailed and Mule Deer Antlers",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/small-white-tail-and-mule-deer-antlers-63221"
-          }
-        },
-        "matched_pairs": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/il_fullxfull.6766719393_swiz.jpg",
-            "title": "Matched Pairs of White-Tailed Deer Antlers",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/natural-matched-pairs-of-white-tail-deer-12675"
-          }
-        },
-        "chalk_chew": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/il_fullxfull.6416520770_nxyl_acb710a0-9888-4cc5-a958-3cf7f6f00e91.jpg",
-            "title": "Chalk & Chew Deer Antlers",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/deer-antlers-poor-quality-chalk-61387"
-          }
-        },
-        "dog_training": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/il_fullxfull.6718774576_gbs9.jpg",
-            "title": "Dog Training Antlers (3 or 5 Pack)",
-            "text": "",
-            "link_label": "Shop",
-            "link": "shopify://products/medium-shed-dog-training-antlers-3-pack-25275"
+            "value": "25% off",
+            "label": "10 or more antlers"
           }
         }
       },
       "block_order": [
-        "column_K3KDtC",
-        "column_YNdYJL",
-        "premium_xl_whitetail",
-        "premium_xl_mule",
-        "small_deer",
-        "matched_pairs",
-        "chalk_chew",
-        "dog_training"
+        "tier_1",
+        "tier_2",
+        "tier_3"
       ],
-      "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 16
+        "image": "shopify://shop_images/il_fullxfull.4952610854_cbz7.jpg",
+        "eyebrow": "Shop by size & species",
+        "heading": "Choose a size, <em>we pick the antlers</em>",
+        "text": "Every listing here is sold by the antler. Pick a species and size, add as many as you need, and we hand-select a set that looks right together. Mix and match across listings and the bulk discount comes off automatically in the cart.",
+        "button_label": "Shop the antlers",
+        "button_link": "#everyday",
+        "button_label_2": "Planning an event?",
+        "button_link_2": "shopify://pages/weddings"
+      }
+    },
+    "listings": {
+      "type": "bulk-listings",
+      "blocks": {
+        "g_everyday": {
+          "type": "group",
+          "settings": {
+            "eyebrow": "Everyday",
+            "title": "Whitetail & <em>mule deer</em>",
+            "text": "Where most orders start. Pick a species and a size, tell us how many, and we hand-select antlers that look good together.",
+            "anchor": "everyday"
+          }
+        },
+        "whitetail": {
+          "type": "listing",
+          "settings": {
+            "product": "natural-white-tail-deer-antlers-any-99522",
+            "kicker": "Whitetail deer · Small to large",
+            "title": "White-Tailed Deer Antlers",
+            "text": "Fresh or regular, from 2-point to 4+ points. Choose the size, we choose the antler.",
+            "unit": "antler",
+            "bulk": true,
+            "badge": "Most popular",
+            "hover_image": "shopify://shop_images/il_fullxfull.3725660547_m2ue.jpg"
+          }
+        },
+        "mule": {
+          "type": "listing",
+          "settings": {
+            "product": "natural-mule-deer-antlers-fresh-finds-68349",
+            "kicker": "Mule deer · Small to large",
+            "title": "Mule Deer Antlers",
+            "text": "Brown or white, small to large. Mule deer antlers fork as they grow, so each one has a wider, rounder shape.",
+            "unit": "antler",
+            "bulk": true,
+            "badge": ""
+          }
+        },
+        "g_premium": {
+          "type": "group",
+          "settings": {
+            "eyebrow": "Premium",
+            "title": "X-Large <em>antlers</em>",
+            "text": "The standouts. Heavy, wide, full antlers for the head table, the mantel, or anywhere one piece has to carry the look.",
+            "anchor": "premium"
+          }
+        },
+        "premium_whitetail": {
+          "type": "listing",
+          "settings": {
+            "product": "premium-x-large-white-tail-deer-antlers-34504",
+            "kicker": "Whitetail deer · X-Large",
+            "title": "Premium X-Large Whitetail",
+            "text": "Our largest, best-shaped whitetail antlers.",
+            "unit": "antler",
+            "bulk": true,
+            "badge": "",
+            "hover_image": "shopify://shop_images/il_fullxfull.6457542358_62i2.jpg"
+          }
+        },
+        "premium_mule": {
+          "type": "listing",
+          "settings": {
+            "product": "premium-large-mule-deer-antlers-highest-72484",
+            "kicker": "Mule deer · X-Large",
+            "title": "Premium X-Large Mule Deer",
+            "text": "Big, brown mule deer antlers with full forks and plenty of mass.",
+            "unit": "antler",
+            "bulk": true,
+            "badge": "",
+            "hover_image": "shopify://shop_images/il_fullxfull.6809757233_pk8r.jpg"
+          }
+        },
+        "g_small": {
+          "type": "group",
+          "settings": {
+            "eyebrow": "Small & character",
+            "title": "Smaller <em>pieces</em>",
+            "text": "For place settings, favours, crafting, and projects where a little wear adds to the look.",
+            "anchor": "small"
+          }
+        },
+        "small": {
+          "type": "listing",
+          "settings": {
+            "product": "small-white-tail-and-mule-deer-antlers-63221",
+            "kicker": "Whitetail & mule deer · Small",
+            "title": "Small Deer Antlers",
+            "text": "Small and tiny antlers for place settings, favours and craft work.",
+            "unit": "antler",
+            "bulk": true,
+            "badge": "",
+            "hover_image": "shopify://shop_images/il_fullxfull.6435615578_bx6e.jpg"
+          }
+        },
+        "chalk": {
+          "type": "listing",
+          "settings": {
+            "product": "deer-antlers-poor-quality-chalk-61387",
+            "kicker": "Deer · Medium to large",
+            "title": "Chalk & Chew Antlers",
+            "text": "Sun-whitened or chewed antlers at a lower price. Full of character for rustic décor and crafts.",
+            "unit": "antler",
+            "bulk": true,
+            "badge": ""
+          }
+        },
+        "g_sets": {
+          "type": "group",
+          "settings": {
+            "eyebrow": "Sets & packs",
+            "title": "Pairs and <em>packs</em>",
+            "text": "Sold as a set, so these are priced as they are and bulk discounts don't apply.",
+            "anchor": "sets"
+          }
+        },
+        "pairs": {
+          "type": "listing",
+          "settings": {
+            "product": "natural-matched-pairs-of-white-tail-deer-12675",
+            "kicker": "Whitetail deer · Large & X-Large",
+            "title": "Matched Pairs",
+            "text": "A left and a right, matched for size and shape.",
+            "unit": "set",
+            "bulk": false,
+            "badge": "",
+            "hover_image": "shopify://shop_images/il_fullxfull.6718685666_ifgp.jpg"
+          }
+        },
+        "dog": {
+          "type": "listing",
+          "settings": {
+            "product": "medium-shed-dog-training-antlers-3-pack-25275",
+            "kicker": "Shed dog training · Medium",
+            "title": "Dog Training Packs",
+            "text": "Packs of three or five medium antlers, fresh or timeworn, for training shed dogs.",
+            "unit": "pack",
+            "bulk": false,
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "g_everyday",
+        "whitetail",
+        "mule",
+        "g_premium",
+        "premium_whitetail",
+        "premium_mule",
+        "g_small",
+        "small",
+        "chalk",
+        "g_sets",
+        "pairs",
+        "dog"
+      ],
+      "settings": {
+        "background": "paper"
+      }
+    },
+    "steps": {
+      "type": "event-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Pick a listing",
+            "text": "Choose the species and size that suits what you're making or decorating."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Add how many",
+            "text": "Order three or more and the discount applies on its own. Mix listings freely."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "We hand-select",
+            "text": "We choose each antler from our stock so the set sits well together."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Shipped to you",
+            "text": "Orders within Canada should arrive in one to five business days."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Ordering <em>in bulk</em>",
+        "text": "",
+        "background": "ink"
+      }
+    },
+    "events": {
+      "type": "event-tiles",
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/event-wed-centerpiece.jpg",
+            "eyebrow": "Weddings",
+            "title": "Wedding décor",
+            "text": "Centrepiece ideas, a sizing guide and help planning your tables.",
+            "link_label": "Take a look",
+            "link": "shopify://pages/weddings"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/event-rent-hero.jpg",
+            "eyebrow": "Rentals",
+            "title": "Antler rentals",
+            "text": "Need a lot of antlers for one day? Rent a collection instead.",
+            "link_label": "How rentals work",
+            "link": "shopify://pages/antler-rentals"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2"
+      ],
+      "settings": {
+        "eyebrow": "Buying for an event?",
+        "heading": "Need help with <em>the numbers?</em>",
+        "text": "",
+        "background": "mat"
       }
     }
   },
   "order": [
-    "main",
-    "multicolumn_JjMxGz"
+    "hero",
+    "listings",
+    "steps",
+    "events"
   ]
 }
