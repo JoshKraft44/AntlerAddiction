@@ -38,11 +38,77 @@
             "link_label": "Shop",
             "link": "shopify://products/natural-mule-deer-antlers-fresh-finds-68349"
           }
+        },
+        "premium_xl_whitetail": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6505645223_81dj.jpg",
+            "title": "Premium X-Large White-Tailed Deer Antlers",
+            "text": "",
+            "link_label": "Shop",
+            "link": "shopify://products/premium-x-large-white-tail-deer-antlers-34504"
+          }
+        },
+        "premium_xl_mule": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6761740172_emzo_51d90914-f976-476a-9d97-4db04f797f16.jpg",
+            "title": "Premium X-Large Mule Deer Antlers",
+            "text": "",
+            "link_label": "Shop",
+            "link": "shopify://products/premium-large-mule-deer-antlers-highest-72484"
+          }
+        },
+        "small_deer": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6483717941_qpcc_2b1dd139-dc1f-4d89-a992-4f70677a7cc1.jpg",
+            "title": "Small White-Tailed and Mule Deer Antlers",
+            "text": "",
+            "link_label": "Shop",
+            "link": "shopify://products/small-white-tail-and-mule-deer-antlers-63221"
+          }
+        },
+        "matched_pairs": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6766719393_swiz.jpg",
+            "title": "Matched Pairs of White-Tailed Deer Antlers",
+            "text": "",
+            "link_label": "Shop",
+            "link": "shopify://products/natural-matched-pairs-of-white-tail-deer-12675"
+          }
+        },
+        "chalk_chew": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6416520770_nxyl_acb710a0-9888-4cc5-a958-3cf7f6f00e91.jpg",
+            "title": "Chalk & Chew Deer Antlers",
+            "text": "",
+            "link_label": "Shop",
+            "link": "shopify://products/deer-antlers-poor-quality-chalk-61387"
+          }
+        },
+        "dog_training": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6718774576_gbs9.jpg",
+            "title": "Dog Training Antlers (3 or 5 Pack)",
+            "text": "",
+            "link_label": "Shop",
+            "link": "shopify://products/medium-shed-dog-training-antlers-3-pack-25275"
+          }
         }
       },
       "block_order": [
         "column_K3KDtC",
-        "column_YNdYJL"
+        "column_YNdYJL",
+        "premium_xl_whitetail",
+        "premium_xl_mule",
+        "small_deer",
+        "matched_pairs",
+        "chalk_chew",
+        "dog_training"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
