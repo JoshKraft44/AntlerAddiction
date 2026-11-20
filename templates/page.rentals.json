@@ -6,22 +6,22 @@
         "fact_1": {
           "type": "fact",
           "settings": {
-            "value": "Deer to moose",
+            "value": "Wide selection",
             "label": "From small whitetail antlers to full moose paddles"
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "value": "Per event",
-            "label": "One quote based on the pieces and your dates"
+            "value": "Flexible",
+            "label": "Quotes based on the pieces and your dates"
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "value": "Alberta",
-            "label": "Local pickup and delivery by arrangement"
+            "value": "Canada-wide",
+            "label": "Shipped to you, with pickup in Alberta by arrangement"
           }
         }
       },
@@ -113,7 +113,7 @@
             "landscape": false,
             "eyebrow": "Handling",
             "title": "Packed so set-up <em>is easy</em>",
-            "text": "<p>Rentals go out cleaned and packed in crates. Unpack, style, and put them back the same way when you're done.</p>",
+            "text": "<p>Rentals go out cleaned and carefully packed. Unpack, style, and put everything back in the box the same way when you're done.</p>",
             "points": "Cleaned and checked before every rental\nWire, ribbon and florals are fine to use\nNo paint, glue, drilling or cutting, please"
           }
         }
@@ -142,21 +142,21 @@
           "type": "step",
           "settings": {
             "title": "Get a quote",
-            "text": "We confirm what's available for your dates and send a price for the lot."
+            "text": "We confirm what's available for your dates, then go over ideas and pricing with you."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "title": "Pickup or delivery",
-            "text": "Collect your crates or have them delivered ahead of the event, whichever we've arranged."
+            "title": "Shipped to you",
+            "text": "Your antlers arrive packed and ready ahead of the event. Local pickup in Alberta can be arranged."
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
             "title": "Pack and return",
-            "text": "Everything goes back in the crates after the event and comes home to us."
+            "text": "Everything goes back in the box after the event and ships home to us."
           }
         }
       },
@@ -195,7 +195,9 @@
             "text": "You want to keep them, give them away, or only need a few.",
             "points": "Keepsakes and guest favours\nBulk pricing from three antlers up\nShips across Canada",
             "link_label": "Wedding décor",
-            "link": "shopify://pages/weddings"
+            "link": "shopify://pages/weddings",
+            "link_label_2": "All antlers",
+            "link_2": "shopify://collections/all"
           }
         }
       },
@@ -228,7 +230,7 @@
           "type": "question",
           "settings": {
             "question": "How is a rental priced?",
-            "answer": "<p>Each rental is quoted on its own. The price depends on how many pieces you need, how large they are, how long you need them, and whether we're delivering. Send an inquiry and we'll come back with a number.</p>"
+            "answer": "<p>Each rental is quoted on its own. The price depends on how many pieces you need, how large they are, how long you need them, and where they're shipping. Send an inquiry and we'll come back with a number.</p>"
           }
         },
         "question_2": {
@@ -241,29 +243,29 @@
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Where are you, and do you deliver?",
-            "answer": "<p>We're based in Alberta. Local pickup and delivery are arranged with each rental. If you're further away, ask anyway. Depending on the order, buying in bulk can work out better than shipping a rental both ways.</p>"
+            "question": "Where are you, and do you ship?",
+            "answer": "<p>We're based in Alberta and ship most rentals out across Canada. Shipping both ways is factored into your quote. If you're local, pickup can be arranged instead.</p>"
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
             "question": "What if something gets damaged?",
-            "answer": "<p>Antlers are tough and normal handling won't hurt them. If a piece is lost or broken we charge for its replacement. The details are set out in your quote.</p>"
+            "answer": "<p>Antlers are extremely tough and normal handling won't hurt them. If a piece is lost or broken we charge for its replacement. The details will be set out in your quote.</p>"
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
             "question": "Is there a deposit?",
-            "answer": "<p>Payment and any deposit are confirmed in your quote before anything is booked.</p>"
+            "answer": "<p>Yes. We charge a deposit on all rentals, depending on the value of the antlers. The amount is confirmed in your quote before anything is booked.</p>"
           }
         },
         "question_6": {
           "type": "question",
           "settings": {
             "question": "Can we keep a piece we like?",
-            "answer": "<p>Yes. If you fall for one, let us know and we'll give you a price to buy it.</p>"
+            "answer": "<p>Yes. If you fall for one, let us know and we'll give you a price to buy it, factoring in what you've already paid for the rental.</p>"
           }
         }
       },
@@ -290,7 +292,7 @@
         "subject": "Antler rental",
         "default_interest": "Rent antlers",
         "count_label": "Pieces or tables needed",
-        "placeholder": "How long you need them, sizes, the look you're going for, pickup or delivery.",
+        "placeholder": "How long you need them, sizes, the look you're going for, and where they're shipping to.",
         "button_label": "Request quote",
         "note": "No commitment. Nothing is booked until you confirm the quote.",
         "success": "Thanks, your rental inquiry is in. We'll be in touch within 48 hours."
