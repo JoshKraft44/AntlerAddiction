@@ -42,7 +42,7 @@ if (!customElements.get('bulk-tiers')) {
 
         this.radios.forEach((radio) => {
           const qty = parseInt(radio.value);
-          const pct = parseInt(radio.dataset.pct);
+          const pct = parseFloat(radio.dataset.pct);
           const unitWas = Math.max(variant.price, variant.compare_at_price || 0);
           const full = unitWas * qty;
           const total = Math.round((variant.price * qty * (100 - pct)) / 100);
