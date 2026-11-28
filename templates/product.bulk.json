@@ -40,7 +40,9 @@
         },
         "bulk_tiers": {
           "type": "bulk_tiers",
-          "settings": {}
+          "settings": {
+            "tiers": "1:0, 3:17.5, 5:22.5, 10:27.5"
+          }
         }
       },
       "block_order": [
