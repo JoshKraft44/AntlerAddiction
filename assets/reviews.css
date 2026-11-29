@@ -198,26 +198,24 @@
 }
 
 .rv-hl__summary {
-  align-items: center;
-  display: flex;
-  gap: 1.2rem;
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
 }
 
-.evp .rv-hl__summary p {
-  align-items: baseline;
-  color: var(--evp-muted);
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 1.4rem;
-  gap: 0 0.8rem;
-}
-
-/* same serif numeral as the reviews page score, scaled down */
+/* same serif score as the reviews page, a touch smaller */
 .evp .rv-hl__average {
   color: var(--evp-ink);
   font-family: var(--font-event-heading, var(--font-heading-family));
-  font-size: 3.6rem;
+  font-size: 5.6rem;
   line-height: 1;
+  margin: 0;
+}
+
+.evp .rv-hl__count {
+  color: var(--evp-muted);
+  font-size: 1.4rem;
+  margin: 0;
 }
 
 .rv-hl__track {
