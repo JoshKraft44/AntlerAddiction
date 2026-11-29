@@ -74,9 +74,12 @@ details[open] > .header__menu-item span::after,
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
+/* one row, however many columns the menu has */
 .mega-menu__list {
   gap: 3.2rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-template-columns: none;
   margin: 0;
   padding: 0;
 }
@@ -192,6 +195,10 @@ details[open] > .header__menu-item span::after,
 @media screen and (max-width: 1199px) {
   .mega-menu__inner {
     gap: 4rem;
+  }
+
+  .mega-menu__list {
+    gap: 2.4rem;
   }
 
   .mega-menu__promos {
