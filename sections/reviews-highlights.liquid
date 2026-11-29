@@ -34,8 +34,8 @@
           <div class="rv-hl__summary">
             {%- render 'review-stars', rating: stats.average -%}
             <p>
-              <strong>{{ stats.average }} out of 5</strong>
-              across {{ stats.count }} reviews
+              <span class="rv-hl__average">{{ stats.average }}</span>
+              <span>out of 5 across {{ stats.count }} reviews</span>
             </p>
           </div>
         {%- endif -%}
