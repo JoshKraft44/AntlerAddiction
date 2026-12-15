@@ -73,6 +73,27 @@
 
 /* base */
 
+/* Hide only the page scrollbar. Keep native scrolling and high-contrast controls. */
+html {
+  scrollbar-width: none;
+}
+
+@supports not (scrollbar-width: none) {
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  html {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar {
+    display: revert;
+  }
+}
+
 .no-js:not(html) {
   display: none !important;
 }
