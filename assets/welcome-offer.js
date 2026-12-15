@@ -85,7 +85,7 @@
     current = step;
     dialog.classList.toggle('is-email', email);
     fit();
-    const labels = email ? ['Get my code'] : ['Get 10% off', 'No thanks'];
+    const labels = email ? ['Get my code'] : ['Get 10% off', "I'll pay more"];
     buttons.forEach((button, index) => {
       button.tabIndex = 0;
       button.setAttribute('role', 'button');

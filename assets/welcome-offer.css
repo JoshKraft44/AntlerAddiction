@@ -220,6 +220,29 @@
   }
 }
 
+/* Give the offer more presence when the full photo and both actions fit. */
+@media (min-width: 960px) and (min-height: 600px) {
+  .om-holder dialog.welcome-offer:not(.is-short) {
+    width: 880px;
+    font-size: 1.8rem;
+  }
+
+  .welcome-offer:not(.is-short) .welcome-offer__content { padding: 64px 54px 48px; }
+  .welcome-offer:not(.is-short) .welcome-offer__eyebrow { font-size: 1.2rem; }
+  .welcome-offer:not(.is-short) #WelcomeOfferTitle { font-size: 5.5em; margin: 12px 0 28px; }
+  .welcome-offer:not(.is-short) #WelcomeOfferDescription { margin-bottom: 30px; }
+
+  @layer welcome-offer {
+    .welcome-offer:not(.is-short) .om-button {
+      min-height: 60px !important;
+      font-size: 1.4rem !important;
+    }
+
+    .welcome-offer:not(.is-short) #ele_4PeYdJqGkKJ { font-size: 1.6rem !important; }
+    .welcome-offer:not(.is-short) input[type="email"] { height: 56px !important; }
+  }
+}
+
 @media (max-width: 739px) {
   .om-holder dialog.welcome-offer {
     width: min(390px, 100% - 32px);
