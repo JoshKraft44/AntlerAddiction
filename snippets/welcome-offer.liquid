@@ -1,0 +1,24 @@
+{% comment %}OptiMonk owns the trigger, buttons, email field, validation and discount. Only frame its first two steps.{% endcomment %}
+<template id="WelcomeOffer">
+  <dialog class="welcome-offer" aria-labelledby="WelcomeOfferTitle" aria-describedby="WelcomeOfferDescription" closedby="any">
+    <button type="button" class="welcome-offer__close" aria-label="Close offer" autofocus>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 3l14 14M17 3 3 17"/>
+      </svg>
+    </button>
+    {%- assign photo = images['Gemini_Generated_Image_9kam5j9kam5j9kam-2.jpg'] -%}
+    {%- if photo != blank -%}
+      {{ photo | image_url: width: 900 | image_tag: class: 'welcome-offer__photo', alt: '', widths: '400, 600, 900', sizes: '(min-width: 740px) 350px, 100vw' }}
+    {%- endif -%}
+    <div class="welcome-offer__content">
+      <p class="welcome-offer__eyebrow">A welcome gift</p>
+      <h2 id="WelcomeOfferTitle">10% <em>off</em></h2>
+      <p id="WelcomeOfferDescription">
+        <span>Sign up for emails and save on your next order.</span>
+        <span>Enter your email to get your discount code.</span>
+      </p>
+      <div id="WelcomeOfferError" role="alert"></div>
+    </div>
+  </dialog>
+</template>
+<script src="{{ 'welcome-offer.js' | asset_url }}" defer="defer"></script>

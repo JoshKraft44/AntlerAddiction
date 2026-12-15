@@ -1,0 +1,261 @@
+/* OptiMonk's fullscreen backdrop stays mounted while the dialog is in the top layer. */
+.om-overlay.has-welcome-offer {
+  background: transparent !important;
+}
+
+.om-holder dialog.welcome-offer {
+  --paper: #faf8f3;
+  --ink: #211e19;
+  --brass: #80693b;
+  --gap: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  --offer-height: 100dvh;
+  --offer-top: 0px;
+  position: fixed;
+  inset: var(--offer-top) 0 calc(100% - var(--offer-top) - var(--offer-height));
+  margin: auto;
+  width: min(760px, 100% - 32px);
+  max-width: none;
+  max-height: calc(var(--offer-height) - 2 * var(--gap));
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 72px rgb(26 20 12 / 22%);
+  font: 400 16px/1.5 var(--font-event-body);
+  letter-spacing: normal;
+  text-align: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.welcome-offer[open] {
+  display: flex;
+}
+
+.welcome-offer::backdrop {
+  background: rgb(25 22 18 / 52%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.welcome-offer__photo {
+  width: 45%;
+  min-height: 420px;
+  height: auto;
+  align-self: stretch;
+  object-fit: cover;
+  object-position: 60% 54%;
+}
+
+.welcome-offer__content {
+  flex: 1;
+  margin: auto;
+  min-width: 0;
+  padding: 58px 46px 42px;
+}
+
+.welcome-offer__close {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.om-holder .welcome-offer .welcome-offer__close svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+.welcome-offer__eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font: 600 11px/1.4 var(--font-event-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.welcome-offer__eyebrow::before,
+.welcome-offer__eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+#WelcomeOfferTitle {
+  margin: 10px 0 24px;
+  font: 500 86px/1 var(--font-event-heading);
+  letter-spacing: -0.045em;
+  color: inherit;
+}
+
+#WelcomeOfferTitle em {
+  font-weight: 400;
+}
+
+#WelcomeOfferDescription {
+  margin: 0 auto 26px;
+  max-width: 26ch;
+  text-wrap: balance;
+  color: #554e43;
+}
+
+.welcome-offer.is-email #WelcomeOfferDescription span:first-child,
+.welcome-offer:not(.is-email) #WelcomeOfferDescription span:last-child {
+  display: none;
+}
+
+/* Layered important declarations outrank the campaign's injected ID-based !important rules.
+   Flatten only its layout wrappers. The input, error feedback and buttons remain live. */
+@layer welcome-offer {
+  .welcome-offer :is(.om-popup-close, .om-canvas:not(.actual), .canv-col + .canv-col,
+    [type="OmText"], [type="OmSpacer"], [type="OmImage"]) {
+    display: none !important;
+  }
+
+  .welcome-offer :is(.om-outer-canvas, .om-canvas.actual, .om-canvas-content, .hover-row,
+    .canv-row, .canv-col:first-child, .om-view-content-helper, [type="OmButton"], [type="OmInput"],
+    [type="OmButton"] > div, [type="OmInput"] > div) {
+    display: contents !important;
+  }
+
+  .welcome-offer :where(.om-button, .om-button .om-dtr-content, .om-button span, input[type="email"]) {
+    all: revert !important;
+    box-sizing: border-box !important;
+  }
+
+  .welcome-offer .om-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    min-height: 52px !important;
+    padding: 8px 12px !important;
+    background: var(--ink) !important;
+    color: white !important;
+    font: 600 12px/1.4 var(--font-event-body) !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+  }
+
+  .welcome-offer .om-button::after {
+    content: '' !important;
+    width: 22px;
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='white' stroke-width='1.3'%3E%3Cpath d='M0 6h21m-5-5 5 5-5 5'/%3E%3C/svg%3E");
+  }
+
+  .welcome-offer #ele_4PeYdJqGkKJ {
+    min-height: 44px !important;
+    margin-top: 6px !important;
+    background: transparent !important;
+    color: var(--ink) !important;
+    font: 500 14px/1.4 var(--font-event-body) !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .welcome-offer #ele_4PeYdJqGkKJ::after {
+    content: none !important;
+  }
+
+  .welcome-offer input[type="email"] {
+    width: 100% !important;
+    height: 50px !important;
+    padding: 0 14px !important;
+    border: 1px solid #8c8579 !important;
+    background: white !important;
+    color: var(--ink) !important;
+    font: 400 16px/1.4 var(--font-event-body) !important;
+  }
+
+  .welcome-offer .om-inputs-wrapper {
+    width: 100% !important;
+    margin: 0 0 12px !important;
+  }
+
+  .welcome-offer [type="OmInput"]::before,
+  .welcome-offer [type="OmInput"]::after {
+    display: none !important;
+  }
+
+  .welcome-offer input.om-form-error {
+    border-color: #983420 !important;
+  }
+
+  .welcome-offer input::placeholder {
+    color: #665f56 !important;
+    font: inherit !important;
+  }
+
+  .welcome-offer :is(.om-button, input, button):focus-visible {
+    outline: 2px solid var(--brass) !important;
+    outline-offset: 2px !important;
+  }
+
+  .welcome-offer .welcome-offer__close:focus-visible {
+    outline-offset: -4px !important;
+    box-shadow: none !important;
+  }
+
+  @media (hover: hover) {
+    .welcome-offer .om-button:hover { background: var(--brass) !important; }
+    .welcome-offer :is(#ele_4PeYdJqGkKJ, button):hover { color: var(--brass) !important; }
+  }
+}
+
+@media (max-width: 739px) {
+  .om-holder dialog.welcome-offer {
+    width: min(390px, 100% - 32px);
+    flex-direction: column;
+  }
+
+  .welcome-offer__photo {
+    width: 100%;
+    height: clamp(105px, var(--offer-height) - 422px, 185px);
+    min-height: 0;
+    flex: none;
+    object-position: 50% 54%;
+  }
+
+  .welcome-offer__close { top: 0; right: 0; }
+  .welcome-offer__content { width: 100%; padding: 30px 26px 18px; }
+  #WelcomeOfferTitle { font-size: 68px; margin: 6px 0 18px; }
+  #WelcomeOfferDescription { font-size: 15px; margin-bottom: 20px; }
+}
+
+.om-holder dialog.welcome-offer.is-short { width: min(400px, 100% - 32px); }
+.welcome-offer.is-short .welcome-offer__photo { display: none; }
+.welcome-offer.is-short .welcome-offer__content { padding: 44px 26px 16px; }
+.welcome-offer.is-short #WelcomeOfferTitle { font-size: 58px; margin: 6px 0 16px; }
+.welcome-offer.is-short #WelcomeOfferDescription { font-size: 15px; margin-bottom: 16px; }
+.welcome-offer.is-compact .welcome-offer__eyebrow { display: none; }
+.welcome-offer.is-compact .welcome-offer__content { padding: 14px 24px; }
+.welcome-offer.is-compact #WelcomeOfferTitle { font-size: 40px; margin: 0 0 10px; }
+.welcome-offer.is-compact #WelcomeOfferDescription { margin-bottom: 10px; font-size: 14px; }
+
+.welcome-offer.is-editing #WelcomeOfferDescription,
+.welcome-offer.is-editing #WelcomeOfferTitle { display: none; }
+.welcome-offer.is-editing .welcome-offer__content { padding: 12px 54px 12px 16px; }
+
+#WelcomeOfferError:not(:empty) {
+  margin: -6px auto 10px;
+  font-size: 14px;
+  color: #983420;
+}
