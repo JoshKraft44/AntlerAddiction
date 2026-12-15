@@ -6,7 +6,15 @@
   const dialog = document.getElementById('WelcomeOffer').content.querySelector('dialog').cloneNode(true);
   const closeButton = dialog.querySelector('.welcome-offer__close');
   const error = dialog.querySelector('#WelcomeOfferError');
+  const content = dialog.querySelector('.welcome-offer__content');
+  const receipt = dialog.querySelector('.welcome-receipt');
+  const coupon = receipt.querySelector('#WelcomeCoupon');
+  const copyButton = receipt.querySelector('.welcome-receipt__copy');
+  const status = receipt.querySelector('[role="status"]');
+  const picks = receipt.querySelector('.welcome-receipt__picks');
+  const addButtons = new Map();
   const viewport = window.visualViewport;
+  let copyTimer;
   let current;
 
   function fit() {
@@ -14,7 +22,7 @@
     const height = viewport?.height ?? window.innerHeight;
     dialog.style.setProperty('--offer-height', height + 'px');
     dialog.style.setProperty('--offer-top', (viewport?.offsetTop ?? 0) + 'px');
-    dialog.classList.toggle('is-short', height < 510);
+    dialog.classList.toggle('is-short', height < (dialog.classList.contains('is-confirmed') ? 560 : 510));
     dialog.classList.toggle('is-compact', height < 410);
     dialog.classList.toggle('is-editing', height < 320 && dialog.classList.contains('is-email'));
   }
@@ -50,11 +58,112 @@
     }
   });
 
+  async function copyCode() {
+    clearTimeout(copyTimer);
+    const code = coupon.textContent;
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      status.textContent = 'Code copied';
+    } catch {
+      // Leave the actual code selectable on browsers that block the clipboard.
+      window.getSelection()?.selectAllChildren(coupon);
+      status.textContent = 'Copy the selected code manually.';
+    }
+    copyTimer = setTimeout(() => { status.textContent = ''; }, 3000);
+  }
+
+  if ('commandForElement' in copyButton) {
+    coupon.addEventListener('command', (event) => {
+      if (event.command === '--copy') copyCode();
+    });
+  } else {
+    copyButton.addEventListener('click', copyCode);
+  }
+
+  // Omit the long keyword lists that follow the product names in this campaign.
+  function shortTitle(title) {
+    return title?.split('.')[0].replace(/^Natural /, '') || 'View product';
+  }
+
+  // The campaign stores old prices. Resolve its selected variants in the shopper's
+  // current Shopify market, only after signup. Keep the product link if lookup fails.
+  async function showPick(product) {
+    const { productUrl, productVariant } = product.dataset;
+    const handle = productUrl?.match(/\/products\/([\w-]+)/)?.[1];
+    if (!handle || !/^\d+$/.test(productVariant)) return;
+    const path = (window.Shopify?.routes?.root || '/') + 'products/' + handle;
+    const item = document.getElementById('WelcomePick').content.firstElementChild.cloneNode(true);
+    const title = item.querySelector('strong');
+    const image = item.querySelector('img');
+    const add = item.querySelector('button');
+    item.querySelector('a').href = path + '?variant=' + productVariant;
+    title.textContent = shortTitle(product.querySelector('[data-product-role="title"]')?.textContent);
+    const src = product.querySelector('[data-product-role="image"]')?.src;
+    if (src) {
+      const thumbnail = new URL(src);
+      if (thumbnail.hostname === 'cdn.shopify.com') thumbnail.searchParams.set('width', '192');
+      image.src = thumbnail.href;
+    } else {
+      image.hidden = true;
+    }
+    picks.querySelector('ul').append(item);
+    picks.hidden = false;
+    try {
+      const response = await fetch(path + '.js');
+      if (!response.ok) return;
+      const data = await response.json();
+      const variant = data.variants.find((v) => String(v.id) === productVariant);
+      if (!variant || !item.isConnected) return;
+      title.textContent = shortTitle(data.title);
+      const currency = window.Shopify.currency.active;
+      const price = new Intl.NumberFormat(document.documentElement.lang || 'en', {
+        style: 'currency', currency, currencyDisplay: 'narrowSymbol',
+        minimumFractionDigits: 0
+      }).format(variant.price / 100) + '\u00a0' + currency;
+      if (variant.title !== 'Default Title') item.querySelector('small').textContent = variant.title;
+      item.querySelector('b').textContent = variant.available ? price : 'Sold out';
+
+      // OptiMonk handles adding this exact variant, conversion tracking and cart events.
+      const settings = JSON.parse(product.closest('.om-product').dataset.settings);
+      if (!variant.available || settings.clickAction !== 'add-to-cart') return;
+      add.hidden = false;
+      add.setAttribute('aria-label', 'Add ' + title.textContent + ' to cart');
+      add.addEventListener('click', () => product.click());
+      addButtons.set(product, add);
+    } catch {
+      // Do not substitute a stale price or an unverified add-to-cart action.
+    }
+  }
+
+  function syncReceipt(step, code) {
+    if (coupon.textContent !== code) coupon.textContent = code;
+    if (current !== step) {
+      addButtons.clear();
+      picks.hidden = true;
+      picks.querySelector('ul').replaceChildren();
+      step.querySelectorAll('.om-product-holder[data-product-variant]').forEach(showPick);
+    }
+    addButtons.forEach((button, product) => {
+      const added = product.querySelector('.fa-check');
+      if (added || product.querySelector('.fa-spinner')) {
+        button.disabled = true;
+        const label = added ? 'Added' : 'Adding…';
+        if (button.textContent !== label) {
+          button.textContent = label;
+          button.setAttribute('aria-label', label);
+        }
+      }
+    });
+  }
+
   function restore() {
     if (!current) return;
-    // Return the original canvas for the coupon and product recommendations.
+    // Return the canvas to OptiMonk on dismissal or an unrecognised step.
     viewport?.removeEventListener('resize', fit);
     viewport?.removeEventListener('scroll', fit);
+    addButtons.clear();
+    clearTimeout(copyTimer);
     dialog.close();
     dialog.closest('.om-overlay')?.classList.remove('has-welcome-offer');
     dialog.replaceWith(dialog.querySelector('.om-outer-canvas'));
@@ -69,12 +178,19 @@
 
     // Fall back to OptiMonk if the offer or the action order changes in the editor.
     const email = step.id === 'pge_OSXeJ9HQEwI';
+    const confirmed = step.id === 'pge_SrwhtjCmn5Y';
     const buttons = step.querySelectorAll('.om-button');
     const input = step.querySelector('input[type="email"]');
-    const valid = email
-      ? input && buttons.length === 1 && buttons[0].id === 'ele_9-7la0FPLhL'
-      : step.id === 'pge_2itrNwoXiJD' && buttons.length === 2 && buttons[1].id === 'ele_4PeYdJqGkKJ';
-    if (!valid || !/(^|\D)10\s*%/.test(step.querySelector('.om-text')?.textContent)) return restore();
+    if (!/(^|\D)10\s*%/.test(step.querySelector('.om-text')?.textContent)) return restore();
+    if (confirmed) {
+      const code = step.querySelector('.om-coupon-text')?.textContent.trim();
+      if (!code) return restore();
+      syncReceipt(step, code);
+    } else if (email) {
+      if (!input || buttons.length !== 1 || buttons[0].id !== 'ele_9-7la0FPLhL') return restore();
+    } else if (step.id !== 'pge_2itrNwoXiJD' || buttons.length !== 2 || buttons[1].id !== 'ele_4PeYdJqGkKJ') {
+      return restore();
+    }
 
     // Surface the provider's tooltip in the dialog flow, including for screen readers.
     const feedback = step.querySelector('[data-balloon-visible="1"]')?.dataset.balloon || '';
@@ -83,6 +199,14 @@
     if (step === current) return;
 
     current = step;
+    clearTimeout(copyTimer);
+    status.textContent = '';
+    content.hidden = confirmed;
+    receipt.hidden = !confirmed;
+    dialog.classList.toggle('is-confirmed', confirmed);
+    const prefix = confirmed ? 'WelcomeReceipt' : 'WelcomeOffer';
+    dialog.setAttribute('aria-labelledby', prefix + 'Title');
+    dialog.setAttribute('aria-describedby', prefix + 'Description');
     dialog.classList.toggle('is-email', email);
     fit();
     const labels = email ? ['Get my code'] : ['Get 10% off', "I'll pay more"];
@@ -98,12 +222,12 @@
     if (!dialog.open) {
       overlay.classList.add('has-welcome-offer');
       canvas.before(dialog);
-      dialog.querySelector('.welcome-offer__content').append(canvas);
+      content.append(canvas);
       viewport?.addEventListener('resize', fit);
       viewport?.addEventListener('scroll', fit);
       dialog.showModal();
     } else {
-      (input || closeButton).focus({ preventScroll: true });
+      (confirmed ? copyButton : input || closeButton).focus({ preventScroll: true });
     }
   }
 

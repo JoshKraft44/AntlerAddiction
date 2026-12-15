@@ -1,4 +1,4 @@
-{% comment %}OptiMonk owns the trigger, buttons, email field, validation and discount. Only frame its first two steps.{% endcomment %}
+{% comment %}OptiMonk owns targeting, signup, the coupon and the recommended variants.{% endcomment %}
 <template id="WelcomeOffer">
   <dialog class="welcome-offer" aria-labelledby="WelcomeOfferTitle" aria-describedby="WelcomeOfferDescription" closedby="any">
     <button type="button" class="welcome-offer__close" aria-label="Close offer" autofocus>
@@ -19,6 +19,40 @@
       </p>
       <div id="WelcomeOfferError" role="alert"></div>
     </div>
+    <div class="welcome-receipt" hidden>
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 360 | image_tag: class: 'welcome-receipt__logo', alt: shop.name, loading: 'lazy' }}
+      {%- endif -%}
+      <h2 id="WelcomeReceiptTitle">You’re <em>in.</em></h2>
+      <p id="WelcomeReceiptDescription">Use this code at checkout for <strong>10% off</strong>.</p>
+      <div class="welcome-receipt__coupon">
+        <span id="WelcomeCoupon"></span>
+        <button type="button" class="welcome-receipt__copy" command="--copy" commandfor="WelcomeCoupon">
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M7 7h11v11H7zM4 13H2V2h11v2"/>
+          </svg>
+          Copy code
+        </button>
+      </div>
+      <p class="welcome-receipt__status" role="status"></p>
+      <div class="welcome-receipt__picks" hidden>
+        <h3>You may also like</h3>
+        <ul></ul>
+      </div>
+    </div>
   </dialog>
+</template>
+<template id="WelcomePick">
+  <li class="welcome-pick">
+    <a>
+      <img width="64" height="64" alt="">
+      <span>
+        <strong></strong>
+        <small></small>
+        <b></b>
+      </span>
+    </a>
+    <button type="button" hidden>Add +</button>
+  </li>
 </template>
 <script src="{{ 'welcome-offer.js' | asset_url }}" defer="defer"></script>

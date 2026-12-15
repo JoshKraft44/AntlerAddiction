@@ -209,14 +209,17 @@
     outline-offset: 2px !important;
   }
 
-  .welcome-offer .welcome-offer__close:focus-visible {
+  .welcome-offer .welcome-offer__close:focus-visible,
+  .welcome-offer .welcome-receipt__copy:focus-visible {
     outline-offset: -4px !important;
     box-shadow: none !important;
   }
 
+  .welcome-offer .welcome-receipt__copy:focus-visible { outline-color: var(--paper) !important; }
+
   @media (hover: hover) {
     .welcome-offer .om-button:hover { background: var(--brass) !important; }
-    .welcome-offer :is(#ele_4PeYdJqGkKJ, button):hover { color: var(--brass) !important; }
+    .welcome-offer :is(#ele_4PeYdJqGkKJ, .welcome-offer__close):hover { color: var(--brass) !important; }
   }
 }
 
@@ -281,4 +284,193 @@
   margin: -6px auto 10px;
   font-size: 14px;
   color: #983420;
+}
+
+/* The confirmation shares the same frame and photo. On phones the code comes first. */
+.om-holder .welcome-offer :is(.welcome-offer__content, .welcome-receipt, .welcome-receipt *)[hidden] {
+  display: none !important;
+}
+
+.welcome-receipt {
+  flex: 1;
+  min-width: 0;
+  padding: 36px 44px 24px;
+  margin: auto;
+}
+
+.welcome-receipt__logo {
+  display: block;
+  width: 116px;
+  height: auto;
+  margin: 0 auto 10px;
+}
+
+#WelcomeReceiptTitle {
+  margin: 0;
+  color: inherit;
+  font: 500 6.4rem/1 var(--font-event-heading);
+  letter-spacing: -0.045em;
+}
+
+#WelcomeReceiptTitle em { font-weight: 400; }
+
+#WelcomeReceiptDescription {
+  margin: 12px 0 20px;
+  color: #554e43;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.welcome-receipt__coupon {
+  display: flex;
+  align-items: stretch;
+  background: #f1ebe1;
+  box-shadow: inset 0 0 0 1px #d3c6ae;
+}
+
+#WelcomeCoupon {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 10px;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.welcome-receipt button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  padding: 0 14px;
+  color: white;
+  background: var(--ink);
+  font: 600 1.2rem/1.3 var(--font-event-body);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.welcome-receipt .welcome-receipt__copy { min-height: 56px; padding: 0 20px; }
+.om-holder .welcome-receipt .welcome-receipt__copy svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.welcome-receipt .welcome-receipt__status {
+  display: block;
+  min-height: 2.2em;
+  margin: 0;
+  color: #665026;
+  font-size: 1.3rem;
+  line-height: 2.2;
+}
+
+.welcome-receipt__picks h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: var(--brass);
+  font: 600 1.1rem/1.4 var(--font-event-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.welcome-receipt__picks h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #d9cdb8;
+}
+
+.welcome-receipt__picks ul { list-style: none; padding: 0; margin: 0; }
+
+.welcome-pick,
+.welcome-pick a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.welcome-pick { margin-top: 14px; }
+.welcome-pick a {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.welcome-pick img { flex: none; width: 64px; height: 64px; object-fit: cover; }
+.welcome-pick strong { font-weight: 600; }
+.welcome-pick small:not(:empty) { display: block; margin-top: 2px; font-size: 1.25rem; color: #655d52; }
+.welcome-pick b:not(:empty) { display: block; margin-top: 2px; font-size: 1.3rem; font-weight: 500; }
+.welcome-pick button {
+  color: var(--ink);
+  border: 1px solid #bfb4a3;
+  background: transparent;
+}
+.welcome-pick button:disabled { cursor: default; color: var(--brass); }
+
+@media (hover: hover) {
+  .welcome-pick a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .welcome-receipt button:enabled:hover { background: var(--brass); border-color: var(--brass); color: white; }
+}
+
+@media (max-width: 739px) {
+  .welcome-offer.is-confirmed .welcome-offer__photo { display: none; }
+  .welcome-receipt { width: 100%; padding: 26px 22px; }
+  .welcome-receipt__logo { width: 98px; }
+  #WelcomeReceiptTitle { font-size: 5.2rem; }
+  #WelcomeReceiptDescription { font-size: 1.5rem; margin: 8px 0 16px; }
+  #WelcomeCoupon { font-size: 1.7rem; }
+  .welcome-receipt .welcome-receipt__copy { min-height: 50px; padding: 0 12px; gap: 6px; }
+  .welcome-receipt button { font-size: 1.1rem; padding: 0 10px; }
+  .welcome-pick, .welcome-pick a { gap: 10px; }
+  .welcome-pick a { font-size: 1.4rem; }
+  .welcome-pick img { width: 56px; height: 56px; }
+}
+
+.is-short .welcome-receipt { padding: 14px 16px; }
+.is-short .welcome-receipt__logo { width: 80px; margin-bottom: 4px; }
+.is-short #WelcomeReceiptTitle { font-size: 4.2rem; }
+.is-short #WelcomeReceiptDescription { font-size: 1.4rem; margin: 6px 0 12px; }
+.is-short .welcome-pick { margin-top: 10px; }
+
+@media (max-width: 359px) {
+  .welcome-receipt { padding: 18px 16px; }
+  #WelcomeCoupon { font-size: 1.6rem; padding: 6px; }
+  .welcome-pick img { width: 46px; height: 46px; }
+  .welcome-pick, .welcome-pick a { gap: 7px; }
+}
+
+@media (min-width: 540px) {
+  .om-holder dialog.welcome-offer.is-confirmed.is-short { width: min(720px, 100% - 32px); }
+  .is-short .welcome-receipt {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    column-gap: 24px;
+    align-items: center;
+    padding: 36px 18px 12px;
+  }
+  .is-short .welcome-receipt__picks { grid-area: 1 / 2 / 6 / 3; }
+  .is-short .welcome-pick img { width: 46px; height: 46px; }
+  .is-short .welcome-pick, .is-short .welcome-pick a { gap: 8px; }
+  .is-short .welcome-pick a { font-size: 1.3rem; }
+  .is-short #WelcomeCoupon { font-size: 1.6rem; padding: 6px; }
+  .is-short .welcome-receipt button { padding: 0 8px; gap: 5px; }
 }
