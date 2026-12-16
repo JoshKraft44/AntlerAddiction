@@ -1,10 +1,7 @@
 {% comment %}OptiMonk owns targeting, signup, the coupon and the recommended variants.{% endcomment %}
 {%- assign eligible_items = collections['optimonk-discount-eligible'] -%}
 {%- capture welcome_terms -%}
-  <small class="welcome-offer__terms">
-    {% unless eligible_items.all_products_count > 0 %}<strong>No items qualify right now.</strong> {% endunless %}
-    Sale items and select products are excluded. Cannot be combined with other discounts.
-  </small>
+  <small class="welcome-offer__terms">Cannot be combined with other discounts.</small>
 {%- endcapture -%}
 <template id="WelcomeOffer">
   <dialog class="welcome-offer" aria-labelledby="WelcomeOfferTitle" aria-describedby="WelcomeOfferDescription" closedby="any">
