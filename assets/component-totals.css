@@ -29,6 +29,13 @@
   font-size: 1.8rem;
 }
 
+.totals__total-value s {
+  display: inline-block;
+  margin-inline-end: .5rem;
+  color: rgba(var(--color-foreground), .7);
+  font-size: 1.5rem;
+}
+
 .cart__ctas + .totals {
   margin-top: 2rem;
 }

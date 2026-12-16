@@ -47,6 +47,15 @@
         {%- if item.selling_plan_allocation != null -%}
           <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
         {%- endif -%}
+        {%- assign regular_price = item.variant.compare_at_price | default: 0 | at_least: item.original_price -%}
+        {%- if regular_price > item.final_price -%}
+          <div class="product-option">
+            <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+            <s>{{ regular_price | money }}</s>
+            <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+            <strong>{{ item.final_price | money_with_currency }}</strong>
+          </div>
+        {%- endif -%}
       </div>
     </div>
   {%- endfor -%}

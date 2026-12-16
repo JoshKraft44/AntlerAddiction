@@ -138,6 +138,7 @@
 
   function syncReceipt(step, code) {
     if (coupon.textContent !== code) coupon.textContent = code;
+    if (!picks) return;
     if (current !== step) {
       addButtons.clear();
       picks.hidden = true;

@@ -1,4 +1,11 @@
 {% comment %}OptiMonk owns targeting, signup, the coupon and the recommended variants.{% endcomment %}
+{%- assign eligible_items = collections['optimonk-discount-eligible'] -%}
+{%- capture welcome_terms -%}
+  <small class="welcome-offer__terms">
+    {% unless eligible_items.all_products_count > 0 %}<strong>No items qualify right now.</strong> {% endunless %}
+    Sale items and select products are excluded. Cannot be combined with other discounts.
+  </small>
+{%- endcapture -%}
 <template id="WelcomeOffer">
   <dialog class="welcome-offer" aria-labelledby="WelcomeOfferTitle" aria-describedby="WelcomeOfferDescription" closedby="any">
     <button type="button" class="welcome-offer__close" aria-label="Close offer" autofocus>
@@ -14,8 +21,9 @@
       <p class="welcome-offer__eyebrow">A welcome gift</p>
       <h2 id="WelcomeOfferTitle">10% <em>off</em></h2>
       <p id="WelcomeOfferDescription">
-        <span>Sign up for emails and save on your next order.</span>
-        <span>Enter your email to get your discount code.</span>
+        <span>Sign up for emails to save on a future order.</span>
+        <span>Enter your email to get your code.</span>
+        {{ welcome_terms }}
       </p>
       <div id="WelcomeOfferError" role="alert"></div>
     </div>
@@ -24,7 +32,14 @@
         {{ settings.logo | image_url: width: 360 | image_tag: class: 'welcome-receipt__logo', alt: shop.name, loading: 'lazy' }}
       {%- endif -%}
       <h2 id="WelcomeReceiptTitle">You’re <em>in.</em></h2>
-      <p id="WelcomeReceiptDescription">Use this code at checkout for <strong>10% off</strong>.</p>
+      <p id="WelcomeReceiptDescription">
+        {% if eligible_items.all_products_count > 0 %}
+          Get <strong>10% off</strong> <a href="{{ eligible_items.url }}">eligible items</a> at checkout.
+        {% else %}
+          Save your <strong>10% off</strong> code for later.
+        {% endif %}
+        {{ welcome_terms }}
+      </p>
       <div class="welcome-receipt__coupon">
         <span id="WelcomeCoupon"></span>
         <button type="button" class="welcome-receipt__copy" command="--copy" commandfor="WelcomeCoupon">
@@ -35,10 +50,12 @@
         </button>
       </div>
       <p class="welcome-receipt__status" role="status"></p>
-      <div class="welcome-receipt__picks" hidden>
-        <h3>You may also like</h3>
-        <ul></ul>
-      </div>
+      {%- if eligible_items.all_products_count > 0 -%}
+        <div class="welcome-receipt__picks" hidden>
+          <h3>You may also like</h3>
+          <ul></ul>
+        </div>
+      {%- endif -%}
     </div>
   </dialog>
 </template>

@@ -54,9 +54,23 @@
                   {%- endif -%}
                 </div>
 
+                {%- liquid
+                  assign regular_total = 0
+                  for item in cart.items
+                    assign regular_line = item.variant.compare_at_price | default: 0 | times: item.quantity | at_least: item.original_line_price
+                    assign regular_total = regular_total | plus: regular_line
+                  endfor
+                -%}
                 <div class="totals">
                   <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
-                  <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
+                  <p class="totals__total-value">
+                    {%- if regular_total > cart.total_price -%}
+                      <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                      <s>{{ regular_total | money }}</s>
+                      <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                    {%- endif -%}
+                    {{ cart.total_price | money_with_currency }}
+                  </p>
                 </div>
 
                 <small class="tax-note caption-large rte">
