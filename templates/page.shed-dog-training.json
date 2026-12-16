@@ -1,0 +1,253 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "event-hero",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "value": "1 to 5 sheds",
+            "label": "Per run, depending on the level"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "value": "All breeds",
+            "label": "Puppies can start from 4 months"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "value": "Bring your own",
+            "label": "Your own antler is allowed at regular trials"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/shed-dog-training.jpg",
+        "eyebrow": "NASDA & shed dog training",
+        "heading": "Real sheds for <em>shed dogs</em>",
+        "text": "Naturally shed whitetail and mule deer antlers for training and NASDA shed dog trials. A lot of handlers find us through NASDA clubs and trainers, so this page is for you.",
+        "button_label": "Shop training antlers",
+        "button_link": "shopify://products/medium-shed-dog-training-antlers-3-pack-25275",
+        "button_label_2": "Ask about sizing",
+        "button_link_2": "#inquire"
+      }
+    },
+    "statement": {
+      "type": "event-statement",
+      "settings": {
+        "text": "NASDA clubs and trainers have sent a lot of good people our way. Here's <em>what the trials ask for</em>, and which of our antlers fit each stage of training.",
+        "note": "Jake & Josh, Antler Addiction",
+        "background": "paper"
+      }
+    },
+    "levels": {
+      "type": "event-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Shed Dog I",
+            "text": "One shed in a 2,500 to 5,000 sq ft area, with up to 2 minutes to find it. No retrieve needed, and you can run on a lead."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Shed Dog II",
+            "text": "One shed in a bigger area, up to 3 minutes. Once it's found, the dog brings it back to within about two feet of you."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Shed Dog III",
+            "text": "Two sheds hidden where you can't see, off lead, with distractions on the course. Each one is delivered to hand, with two cues allowed per shed."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Master Champion",
+            "text": "Two to five sheds over 25,000 to 50,000 sq ft, worked along a path the judge sets, with the same retrieve to hand."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "eyebrow": "NASDA shed dog trials",
+        "heading": "Find it, then <em>bring it back</em>",
+        "text": "Titles come from points earned at each level, starting at Shed Dog I. Puppies from 4 to 9 months can try the Shed Puppy Aptitude Test first: one uncovered shed, 20 to 30 feet out.",
+        "background": "ink"
+      }
+    },
+    "notes": {
+      "type": "event-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6718774092_qyjd_327f20e3-41ec-4610-8e4a-aa3fa63c1899.jpg",
+            "landscape": true,
+            "eyebrow": "Sizing",
+            "title": "Which size <em>for which dog</em>",
+            "text": "<p>NASDA prefers whitetail sheds, and any antler on course has to be one that dogs of different sizes can carry. There's no chart by dog weight and clubs vary in what they use, so ask yours too. Smaller antlers are easier for puppies to carry and to hide indoors.</p>",
+            "points": "Puppies, small dogs and indoor work: small antlers\nMost dogs, from Shed Dog I to III: medium, the size in our training packs\nBig dogs and Master prep: large whitetail or mule deer",
+            "link_label": "Ask us about your dog",
+            "link": "#inquire"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/il_fullxfull.6766766897_6g90.jpg",
+            "landscape": true,
+            "eyebrow": "Fresh or timeworn",
+            "title": "Two kinds of <em>training pack</em>",
+            "text": "<p>Fresh sheds still carry plenty of their own scent and have no real damage. Timeworn sheds are older and faded, more like what a dog finds after a season outside, and cost less.</p>",
+            "points": "Every antler is a natural shed, never cut from a skull\nNo added scent, so you can add your own shed scent\nThe odd chip or chewed tip, which doesn't matter for training",
+            "link_label": "Shop training packs",
+            "link": "shopify://products/medium-shed-dog-training-antlers-3-pack-25275"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "background": "mat"
+      }
+    },
+    "picks": {
+      "type": "event-products",
+      "settings": {
+        "eyebrow": "Shop",
+        "heading": "Antlers <em>for training</em>",
+        "text": "Packs for getting started, and single antlers by size when you need a few more.",
+        "products": [
+          "medium-shed-dog-training-antlers-3-pack-25275",
+          "small-white-tail-and-mule-deer-antlers-63221",
+          "natural-white-tail-deer-antlers-any-99522",
+          "natural-mule-deer-antlers-fresh-finds-68349"
+        ],
+        "link_label": "Shop elk antlers",
+        "link": "shopify://collections/elk-antlers",
+        "background": "paper"
+      }
+    },
+    "faq": {
+      "type": "event-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What size should I get for my dog?",
+            "answer": "<p>NASDA doesn't publish a size chart by dog weight. Whitetail sheds are preferred, and any antler on course has to be one dogs of different sizes can retrieve. As a rule of thumb, start puppies and small dogs on small antlers and move most dogs around 30 lb and up to mediums. Tell us your dog's size and what you're training for and we'll pick for you.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I bring my own antler to a trial?",
+            "answer": "<p>At regular NASDA trials, yes, as long as it meets NASDA's standards for size, material and safety, and you scent it yourself. Bring one per trial for Shed Dog I and II, two for Shed Dog III, and a warm-up shed if you like. Regionals, the Showcase, the Invitational and the champion classes use club or NASDA sheds.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Are your antlers scented?",
+            "answer": "<p>No. They're natural sheds with their own scent. Trial sheds are freshly treated with a shed scent, usually a wax, so add your own if you want to train the way you'll be judged.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can my dog chew its training antlers?",
+            "answer": "<p>Training antlers are for finding and retrieving. For chewing, see our chews and treats, which are picked for it.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Do you supply clubs?",
+            "answer": "<p>Yes. Planting courses takes a lot of sheds, and we're happy to put together a larger order in the sizes you need. Send a note with how many.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Are you part of NASDA?",
+            "answer": "<p>No, we're an independent shop in Alberta. NASDA's rules, clubs and trials are at <a href=\"https://nasda.dog\">nasda.dog</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Training <em>questions</em>",
+        "background": "paper"
+      }
+    },
+    "inquiry": {
+      "type": "event-inquiry",
+      "settings": {
+        "eyebrow": "Ask us",
+        "heading": "Help with <em>sizing</em>",
+        "text": "Tell us about your dog and what you're working toward, and we'll suggest sizes or pick a set for you.",
+        "subject": "Shed dog training",
+        "show_date": false,
+        "type_label": "Training for",
+        "location_label": "Where you are",
+        "event_types": "Puppy or early training\nShed Dog I\nShed Dog II\nShed Dog III\nMaster Champion\nPlanting a club course",
+        "interests": "Training antlers\nSizing help\nClub order",
+        "default_interest": "Sizing help",
+        "count_label": "Dog's breed and weight",
+        "placeholder": "What you're training for, how many antlers you need, anything else that helps.",
+        "button_label": "Send",
+        "note": "No commitment. We'll reply with a suggestion.",
+        "success": "Thanks, your message is in. We'll be in touch within 48 hours."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "statement",
+    "levels",
+    "notes",
+    "picks",
+    "faq",
+    "inquiry"
+  ]
+}

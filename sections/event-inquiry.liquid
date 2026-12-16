@@ -70,14 +70,16 @@
               <label for="{{ form_id }}-phone">Phone <span class="evp-req" aria-hidden="true">*</span></label>
               <input id="{{ form_id }}-phone" type="tel" name="contact[Phone]" autocomplete="tel" required>
             </div>
-            <div class="evp-field">
-              <label for="{{ form_id }}-date">Event date</label>
-              <input id="{{ form_id }}-date" type="date" name="contact[Event date]">
-            </div>
+            {%- if section.settings.show_date -%}
+              <div class="evp-field">
+                <label for="{{ form_id }}-date">Event date</label>
+                <input id="{{ form_id }}-date" type="date" name="contact[Event date]">
+              </div>
+            {%- endif -%}
             {%- if event_types.size > 1 -%}
               <div class="evp-field">
-                <label for="{{ form_id }}-type">Type of event</label>
-                <select id="{{ form_id }}-type" name="contact[Event type]">
+                <label for="{{ form_id }}-type">{{ section.settings.type_label | default: 'Type of event' | escape }}</label>
+                <select id="{{ form_id }}-type" name="contact[{{ section.settings.type_label | default: 'Event type' | escape }}]">
                   {%- for type in event_types -%}
                     {%- assign label = type | strip -%}
                     {%- if label != blank -%}
@@ -88,7 +90,7 @@
               </div>
             {%- endif -%}
             <div class="evp-field">
-              <label for="{{ form_id }}-location">Venue or city</label>
+              <label for="{{ form_id }}-location">{{ section.settings.location_label | default: 'Venue or city' | escape }}</label>
               <input id="{{ form_id }}-location" type="text" name="contact[Location]">
             </div>
             {%- if interests.size > 1 -%}
@@ -172,6 +174,9 @@
       "info": "Sent with the message so it's clear which page it came from",
       "default": "Wedding décor"
     },
+    { "type": "checkbox", "id": "show_date", "label": "Ask for an event date", "default": true },
+    { "type": "text", "id": "type_label", "label": "Dropdown label", "placeholder": "Type of event" },
+    { "type": "text", "id": "location_label", "label": "Location field label", "placeholder": "Venue or city" },
     {
       "type": "textarea",
       "id": "event_types",
