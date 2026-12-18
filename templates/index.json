@@ -150,8 +150,9 @@
           "type": "slide",
           "settings": {
             "banner_image": "shopify://shop_images/AA-Elk-Skyline-73.jpg",
-            "heading": "Any Home,\nAny Vibe.",
-            "subtext": "An easy, natural accent for mantles, tables, and shelves.",
+            "kicker": "Canadian elk",
+            "heading": "Sculpted\nin the wild",
+            "subtext": "Choose a single antler for the console or a matched pair for the mantel.",
             "button_label": "Shop Elk Antlers",
             "button_link": "shopify://collections/elk-antlers"
           }
@@ -160,9 +161,7 @@
       "block_order": [
         "slide_1"
       ],
-      "custom_css": [
-        "#antler-banner {height: 600px;}"
-      ],
+      "custom_css": [],
       "settings": {}
     },
     "1740582047e3458e00": {

@@ -1,17 +1,26 @@
+{{ 'event-pages.css' | asset_url | stylesheet_tag }}
+
 <section id="antler-banner" class="antler-banner">
   <div class="antler-banner__carousel">
     {% for block in section.blocks %}
       <div class="antler-banner__slide" data-slide-index="{{ forloop.index0 }}">
-        <div class="antler-banner__content">
-          <h2 class="antler-banner__heading">
-            {{ block.settings.heading | newline_to_br }}
-          </h2>
-          <p class="antler-banner__subtext">
-            {{ block.settings.subtext }}
-          </p>
+        <div class="antler-banner__content evp evp--mat">
+          {% if block.settings.kicker != blank %}
+            <p class="evp-eyebrow">{{ block.settings.kicker | escape }}</p>
+          {% endif %}
+          {% if block.settings.heading != blank %}
+            {% assign lines = block.settings.heading | escape | newline_to_br | split: '<br />' %}
+            <h2 class="antler-banner__heading">
+              {{ lines.first }}
+              {%- for line in lines offset: 1 %} <em>{{ line | strip }}</em>{% endfor -%}
+            </h2>
+          {% endif %}
+          {% if block.settings.subtext != blank %}
+            <p class="antler-banner__subtext">{{ block.settings.subtext | escape }}</p>
+          {% endif %}
           {% if block.settings.button_label != blank and block.settings.button_link != blank %}
-            <a href="{{ block.settings.button_link }}" class="antler-banner__btn">
-              {{ block.settings.button_label }}
+            <a href="{{ block.settings.button_link }}" class="antler-banner__btn evp-btn">
+              {{ block.settings.button_label | escape }}
             </a>
           {% endif %}
         </div>
@@ -24,7 +33,7 @@
                 class: 'antler-banner__image',
                 loading: 'lazy',
                 widths: '600, 900, 1200, 1600, 2400',
-                sizes: '75vw'
+                sizes: '(max-width: 768px) 100vw, 72vw'
             }}
           {% endif %}
         </div>
@@ -59,79 +68,63 @@
   #antler-banner {
     position: relative;
     width: 100%;
-    height: 480px;
     overflow: hidden;
   }
 
   .antler-banner__carousel {
     display: flex;
-    width: 100%;
-    height: 100%;
     transition: transform 0.5s ease-in-out;
   }
 
   .antler-banner__slide {
-    display: flex;
-    flex-direction: row;
-    min-width: 100%;
-    height: 100%;
+    display: grid;
+    grid-template-columns: max(29%, 30rem) minmax(0, 1fr);
+    flex: 0 0 100%;
+    min-width: 0;
+    min-height: clamp(42rem, 42vw, max(60rem, 34.5vw));
   }
 
-  /* ---- BEIGE CONTENT PANEL (~25%) ---- */
   .antler-banner__content {
-    flex: 1 0 25%;
-    background-color: #f5f0eb;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: flex-start;
-    padding: 40px 32px 40px 40px;
-    gap: 16px;
-    z-index: 1;
+    justify-content: center;
+    padding: 5rem clamp(3.2rem, 4vw, 8rem);
   }
 
-  .antler-banner__heading {
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1.2;
-    color: #1a1a1a;
-    margin: 0;
+  .antler-banner__content .antler-banner__heading {
+    font-size: clamp(4.6rem, 4.15vw, 7.6rem);
+    letter-spacing: -0.035em;
+    line-height: 0.99;
+    overflow-wrap: anywhere;
   }
 
-  .antler-banner__subtext {
-    font-size: 14px;
-    line-height: 1.55;
-    color: #4a4a4a;
-    margin: 0;
+  .antler-banner__heading em {
+    display: block;
   }
 
-  .antler-banner__btn {
-    display: inline-block;
-    margin-top: 4px;
-    padding: 12px 28px;
-    background-color: transparent;
-    color: #1a1a1a;
-    border: 2px solid #1a1a1a;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  .antler-banner__content .antler-banner__subtext {
+    max-width: 29ch;
+    font-size: clamp(1.5rem, 1.07vw, 1.8rem);
+    line-height: 1.6;
+    color: rgba(28, 26, 23, 0.75);
+    margin: 2.2rem 0 0;
+    text-wrap: pretty;
   }
 
-  #antler-banner .antler-banner__slide .antler-banner__btn:hover {
-    background-color: #1a1a1a;
-    color: #f0ead1;
+  .antler-banner__content .antler-banner__btn {
+    margin-top: 3rem;
+    padding-inline: 2.4rem;
   }
 
-  /* ---- IMAGE (~75%) ---- */
   .antler-banner__image-wrap {
-    flex: 3 0 75%;
+    position: relative;
     overflow: hidden;
   }
 
   .antler-banner__image {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -202,14 +195,14 @@
 
   /* ---- TABLET ---- */
   @media (max-width: 1024px) {
+    .antler-banner__slide {
+      min-height: 44vw;
+    }
     .antler-banner__content {
-      flex: 1 0 30%;
+      padding-block: 3rem;
     }
-    .antler-banner__image-wrap {
-      flex: 1 0 70%;
-    }
-    #antler-banner {
-      height: 400px;
+    .antler-banner__image {
+      object-position: 36% center;
     }
     .antler-banner__nav {
       width: 40px;
@@ -225,23 +218,45 @@
 
   /* ---- MOBILE ---- */
   @media (max-width: 768px) {
-    #antler-banner {
-      height: auto;
-    }
     .antler-banner__slide {
-      flex-direction: column;
-    }
-    .antler-banner__image-wrap {
-      flex: none;
-      width: 100%;
-      height: 260px;
+      grid-template-columns: 100%;
+      grid-template-rows: 1fr auto;
+      min-height: 0;
     }
     .antler-banner__content {
-      flex: none;
-      width: 100%;
       align-items: center;
       text-align: center;
-      padding: 32px 24px;
+      padding: 3.6rem 2rem;
+    }
+    .antler-banner__content .evp-eyebrow {
+      margin-bottom: 1.4rem;
+    }
+    .antler-banner__content .evp-eyebrow::after {
+      content: '';
+      width: 3.2rem;
+      height: 1px;
+      background: currentColor;
+    }
+    .antler-banner__content .antler-banner__heading {
+      font-size: clamp(3.2rem, 9vw, 4.8rem);
+      line-height: 1.08;
+    }
+    .antler-banner__heading em {
+      display: inline;
+    }
+    .antler-banner__content .antler-banner__subtext {
+      margin-top: 1.4rem;
+      max-width: 36ch;
+      text-wrap: balance;
+    }
+    .antler-banner__content .antler-banner__btn {
+      margin-top: 2.2rem;
+    }
+    .antler-banner__image-wrap {
+      height: clamp(22rem, 64vw, 40rem);
+    }
+    .antler-banner__image {
+      object-position: center;
     }
     .antler-banner__nav {
       width: 36px;
@@ -254,7 +269,7 @@
       right: 8px;
     }
     .antler-banner__dots {
-      bottom: 280px;
+      bottom: 1.6rem;
     }
   }
 </style>
@@ -309,16 +324,21 @@
           "label": "Banner image"
         },
         {
+          "type": "text",
+          "id": "kicker",
+          "label": "Collection label"
+        },
+        {
           "type": "textarea",
           "id": "heading",
-          "label": "Heading (use Shift+Enter for line breaks)",
-          "default": "Any Home,\nAny Vibe."
+          "label": "Heading (second line in italics)",
+          "default": "Sculpted\nin the wild"
         },
         {
           "type": "textarea",
           "id": "subtext",
           "label": "Description",
-          "default": "An easy, natural accent for mantles, tables, and shelves."
+          "default": "Choose a single antler for the console or a matched pair for the mantel."
         },
         {
           "type": "text",
